@@ -42,3 +42,6 @@ desktop.ini
 
 # Skripsi documentation
 /docs/skripsi/
+
+# custom skills
+/.agents/
