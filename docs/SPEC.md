@@ -104,15 +104,40 @@ Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi 
 ### Model Genetic Algorithm
 
 - **Representasi kromosom:** Satu kromosom mewakili jadwal lengkap seluruh fakultas dalam satu run (agar bentrok dosen lintas fakultas terdeteksi). Satu kelas reguler (`perlu_dijadwalkan = Ya`) atau satu **Grup Tandem** (`tandem_group_id`) adalah satu gen yang berisi referensi kelas tetap, ruangan, dan **Slot Waktu**. Gen berstatus **Lock** dibekukan pada inisialisasi, crossover, mutasi, dan repair. Untuk kelas dengan lebih dari satu pertemuan per minggu, seluruh sesinya diwariskan sebagai satu kesatuan gen.
-- **Pola Sesi & Slot Waktu:** Mendukung kombinasi 1–6 SKS (1×1 jam, 1×2 jam, 2×1 jam, 2×1,5 jam, 3×2 jam/4 SKS 2×2 jam, 5 SKS 2×2,5 jam, 6 SKS 3×2 jam). Setiap **Slot Waktu** resmi mencakup 10 menit awal untuk persiapan dan pengambilan absensi (contoh terkonfirmasi: blok 1,5 jam pada 07.00–07.10 persiapan/absensi + 07.10–08.30 sesi belajar 80 menit).
+- **Pola Sesi & Slot Waktu:** Mendukung kombinasi 1–6 SKS (1×1 jam, 1×2 jam, 2×1 jam, 3 SKS 1×2 jam, 3 SKS 2×1,5 jam, 4 SKS 2×2 jam, 5 SKS 2×2,5 jam, 6 SKS 3×2 jam). Setiap **Slot Waktu** resmi mencakup 10 menit awal untuk persiapan dan pengambilan absensi (contoh terkonfirmasi: blok 1,5 jam pada 07.00–07.10 persiapan/absensi + 07.10–08.30 sesi belajar 80 menit).
 - **Fungsi penalti & fitness:**
   - `f(s) = W_H * H(s) + S(s)` dengan `W_H = 10` (seragam).
   - `Fitness(s) = 1 / (1 + f(s))`.
   - `S(s)` adalah penalti soft constraint terbobot yang dinormalisasi ke rentang `0–1`.
 - **Hard constraint (H1–H11):** Kesesuaian kurikulum (H1), kesesuaian periode semester aktif (H2), kesatuan mata kuliah tandem (H3), tidak ada bentrok dosen termasuk lintas fakultas (H4), tidak ada bentrok ruangan (H5), kapasitas ruangan ≥ `estimasi_peserta` (H6), ketersediaan ruangan (H7), kesesuaian jenis ruangan (H8), durasi sesuai **Pola Sesi** (H9), validitas **Slot Waktu** (H10), dan batas total load dosen sesuai `Ket. Dosen` (H11, dicek pada input **Teaching Load** & **Validasi Pra-Jadwal**, tetap tercatat jika di-*override*).
-- **Soft constraint (S1–S5, bobot awal):** Preferensi waktu dosen (`0,20`), preferensi ruangan dosen (`0,25`), kepadatan jadwal dosen (`0,20`), distribusi jadwal dosen (`0,15`), dan distribusi mata kuliah (`0,20`). Preferensi dosen bersifat opsional (kosong = penalti 0).
+- **Soft constraint (S1–S5, bobot awal):** Preferensi waktu dosen (`0,20`), preferensi ruangan dosen (`0,25`), kepadatan jadwal dosen (`0,20`), distribusi jadwal dosen (`0,15`), dan distribusi mata kuliah (`0,20`). Preferensi dosen bersifat opsional (kosong = penalti 0). Rumus normalisasi awal `S1–S5 ∈ [0,1]` (dapat disesuaikan saat kalibrasi P1/uji data):
+  - `S(s) = 0,20 * S1(s) + 0,25 * S2(s) + 0,20 * S3(s) + 0,15 * S4(s) + 0,20 * S5(s)`, dengan aturan jika penyebut `0` maka `Si(s) = 0`.
+  - `S1(s)`: jumlah kelas yang tidak sesuai preferensi waktu dibagi total kelas dari dosen yang mengisi preferensi waktu.
+  - `S2(s)`: jumlah kelas yang tidak sesuai preferensi ruangan dibagi total kelas dari dosen yang mengisi preferensi ruangan.
+  - `S3(s)`: jumlah slot kosong di antara kelas pada hari yang sama (dijumlah per dosen) dibagi total pasangan jeda potensial pada hari yang sama.
+  - `S4(s)`: jumlah `max(0, beban jam hari terpadat - rata-rata ideal)` per dosen dibagi total jam mengajar seluruh dosen.
+  - `S5(s)`: jumlah slot waktu yang melebihi batas kelas rata-rata per slot dibagi total kelas reguler terjadwal.
 - **Operator & parameter awal:** Populasi acak menghormati **Lock** (uji 15, 30, 60), Tournament Selection (`k = 2`), Uniform Crossover (`0,8`), Mutasi per gen (`0,05`, tidak mengenai **Lock**), Repair (maks 10 iterasi, tidak mengubah **Lock** & H11), Elitism + *best-so-far*, Terminasi (`Fitness = 1`, stagnasi 10 generasi, atau batas generasi awal 100).
 - Evaluator constraint menggunakan indeks in-memory tanpa query database di dalam loop evolusi.
+
+### Kriteria Penerimaan Terukur Tambahan
+
+- **FR-002 (Manajemen akun):** **Admin** dapat membuat akun baru dengan role valid dan password ter-hash, melihat daftar akun, mengubah data/role, serta menonaktifkan akun; akun nonaktif ditolak saat login.
+- **FR-004 (Data master akademik):** **Operator Akademik** dapat tambah/lihat/ubah/hapus data; input semester menerima `0–9+` atau kosong; kode unik divalidasi (tidak duplikat); data yang sedang dipakai **Teaching Load** tidak dapat dihapus sembarangan.
+- **FR-007 (Data ruangan & blokir):** **Operator Akademik** dapat menyimpan ruangan dengan kapasitas numerik `> 0`, memilih jenis ruangan baku, serta memblokir ruangan pada **Slot Waktu** tertentu; blokir tersimpan dan terbaca oleh evaluator H7.
+- **FR-009 (Teaching Load dari kurikulum):** Saat **Pengelola Fakultas** memilih kurikulum pada form **Teaching Load**, kolom program studi terisi otomatis sesuai relasi kurikulum dan hanya menampilkan mata kuliah yang sesuai.
+- **FR-010 (Atribut baris Teaching Load):** Baris **Teaching Load** hanya tersimpan bila `estimasi_peserta` numerik (`≥ 0`), `kebutuhan_jenis_ruangan` valid, dan **Pola Sesi** sesuai tabel resmi (1–6 SKS).
+- **FR-013 (Dosen *placeholder*):** Kelas dapat disimpan dengan dosen *placeholder* sementara; saat diganti ke dosen definitif, seluruh atribut kelas (SKS, peserta, **Pola Sesi**, **Grup Tandem**) tetap utuh dan `Ttl. Load` terhitung ulang otomatis.
+- **FR-014 (`Ttl. Load` real-time & H11):** Setiap tambah/ubah/hapus kelas pada dosen langsung memperbarui nilai `Ttl. Load` di tampilan; jika melebihi **Batas Beban Mengajar** efektif, indikator peringatan H11 langsung tampil.
+- **FR-015 (Pengajuan Teaching Load):** Tombol ajukan hanya berhasil jika minimal ada 1 baris kelas dan atribut wajib lengkap; setelah status berubah ke `Diajukan`, data terkunci dari pengubahan bebas oleh **Pengelola Fakultas** (kecuali dikembalikan).
+- **FR-016 (Verifikasi Teaching Load):** **Operator Akademik** dapat melihat daftar **Teaching Load** berstatus `Diajukan`, memeriksa kelengkapan, lalu mengubah status ke `Terverifikasi`; hanya data `Terverifikasi` yang diproses oleh **Validasi Pra-Jadwal** dan GA.
+- **FR-024 (Edit manual real-time):** Saat **Operator Akademik** memindahkan ruangan atau **Slot Waktu** kelas, sistem langsung menampilkan status konflik (H3–H10) sebelum perubahan disimpan, lalu memperbarui status jadwal (**Feasible** / **Feasible with Warnings** / **Not Feasible**).
+- **FR-027 (Tampilan & filter jadwal):** Jadwal dapat difilter menurut fakultas, prodi, dosen, mata kuliah, ruangan, dan **Slot Waktu** (dapat dikombinasikan); hasil yang tampil hanya baris yang cocok dengan seluruh filter aktif.
+
+### Target Performa & Keandalan
+
+- **Performa numerik awal:** Waktu respons HTTP biasa (tanpa eksekusi GA) `≤ 3 detik`; durasi eksekusi GA awal untuk 100 generasi pada VPS 2 vCPU/2 GB RAM: D1 `≤ 10 detik`, D2 `≤ 60 detik`, D3 `≤ 5 menit` per run (dapat disesuaikan setelah benchmark 90-run).
+- **Keandalan/ketersediaan:** Sistem tersedia selama periode penyusunan jadwal dan pengujian (*best-effort* di VPS tunggal tanpa target SLA formal 24/7); backup database MySQL dilakukan harian secara otomatis (`mysqldump`) atau sebelum rilis/perubahan besar; pemulihan worker PHP CLI menandai job yang terhenti atau *timeout* sebagai `failed` beserta pesan error di tabel `ga_jobs` tanpa mengganggu data **Teaching Load** maupun jadwal yang sudah dipublikasikan.
 
 ### Ekspor & Pelaporan
 
@@ -152,18 +177,18 @@ Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi 
 
 - **Aturan akademik penting:** Mahasiswa dapat mengontrak mata kuliah lintas semester maupun lintas prodi selama prasyarat terpenuhi dan mata kuliah ada dalam kurikulum prodinya.
 - **Data referensi saat ini:** Struktur **Teaching Load** mengacu pada dataset FILKOM (225 baris, 33 dosen, prodi IF/SI/DKV) termasuk pemisahan kelas non-reguler (Skripsi, MBKM, Magang, Independent Study).
-- **Lingkungan pengembangan:** XAMPP (Apache 2.4.70, PHP 8.5.11, MySQL), Composer (PhpSpreadsheet, Dompdf), Tailwind CSS v4 CLI, dan deployment ke VPS dengan dukungan PHP CLI worker serta HTTPS.
+- **Lingkungan pengembangan:** XAMPP (Apache 2.4.70, PHP 8.5.11, MySQL versi terbaru paling stabil), Composer (PhpSpreadsheet, Dompdf versi terbaru paling stabil), Tailwind CSS v4 CLI & Node.js (versi terbaru paling stabil), dan deployment ke VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB; dukungan PHP CLI worker diverifikasi saat setup VPS) dengan HTTPS.
 - **Klaim manfaat skripsi:** Karena input akhir ke SIU tetap semi-otomatis lewat ekspor Excel berformat SIU, dokumen skripsi tidak menjanjikan penghapusan penuh waktu input manual ke SIU.
 
 ---
 
 ## Human Review (Peninjauan oleh Manusia)
 
-Spesifikasi ini **belum dianggap final** sebelum ditinjau dan disetujui oleh pemilik proyek. Harap konfirmasikan hal-hal berikut:
+Keputusan pemilik proyek telah dicatat pada 23 Desember 2026:
 
-- **Daftar ruangan & pemetaan jenis ruangan resmi terbaru (`[TBD]`):** Diperlukan pemetaan resmi kapasitas dan tipe ruangan Unklab untuk menggantikan data sementara dari sheet `RUANGAN` lama.
-- **Batas default `max_load` per `Ket. Dosen` (`[TBD]`):** Perlu konfirmasi resmi dari Wakil Rektor I (sementara mengacu pola FILKOM: `Tetap non-indeks` 17, `Indeks` 16, `Staf` 6).
-- **Ketersediaan dataset seluruh fakultas (D3) (`[TBD]`):** Jika izin data riil D3 tidak diperoleh, konfirmasikan penggunaan dataset D3 sintetis berbasis daftar resmi fakultas/prodi Unklab untuk kalibrasi dan benchmark 90-run.
-- **Rumus normalisasi soft constraint `S1–S5 ∈ [0,1]`:** Masih dijadwalkan untuk difinalisasi pada Phase 1 (P1) sebelum implementasi engine GA.
-- **Titik pengujian (testing seams):** Konfirmasikan apakah dua titik pengujian yang diusulkan (antarmuka web/HTTP untuk Black Box & Security, serta CLI GA untuk smoke test & benchmark 90-run) sudah sesuai ekspektasi.
-- **Metadata proyek & lingkungan produksi (`[TBD]`):** Nama dosen pembimbing, jadwal & tenggat pengerjaan, versi minor Node.js/Tailwind v4/MySQL/PhpSpreadsheet/Dompdf, serta rincian VPS.
+- **Daftar ruangan & pemetaan jenis ruangan:** Menggunakan sheet `RUANGAN` yang ada saat ini di `FILKOM_Teaching_Load.xlsx` sebagai seeder awal.
+- **Batas default `max_load` per `Ket. Dosen`:** Menggunakan angka sementara FILKOM (`Tetap non-indeks` 17, `Indeks` 16, `Staf` 6); tetap dapat diubah/di-*override* per dosen.
+- **Dataset seluruh fakultas (D3):** Menggunakan **dataset D3 sintetis** berbasis daftar resmi fakultas/prodi Unklab dengan pola diturunkan dari data FILKOM.
+- **Rumus normalisasi soft constraint `S1–S5 ∈ [0,1]`:** Menggunakan rumus awal yang disepakati (dapat disesuaikan saat kalibrasi P1/uji data jika kurang sesuai).
+- **Metadata proyek & lingkungan produksi:** Dosen pembimbing Semmy Willem Taju dan Stenly Richard Pungus; tenggat 23 April 2027 (4 bulan dari 23 Desember 2026); versi terbaru paling stabil untuk semua tools; VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk, rencana swap 1–2 GB).
+- **Item tersisa untuk verifikasi saat setup:** Pastikan dukungan PHP CLI worker berjalan pada VPS IDCloudHost saat deployment, dan konfirmasikan titik pengujian (*testing seams*) saat memasuki fase implementasi pengujian.

@@ -11,12 +11,12 @@ JADSTAR adalah sistem web yang menyusun jadwal mata kuliah Universitas Klabat se
 | Judul | JADSTAR: Sistem Penjadwalan Mata Kuliah Otomatis Menggunakan Genetic Algorithm di Universitas Klabat |
 | Jenis | Proposal skripsi, mata kuliah Research Project 1, Program Studi Informatika, Fakultas Ilmu Komputer |
 | Tim | Prayshe Sabathini Ibrahim (NIM 105022210121) dan Jovanka Tangkilisan (NIM 105022210102) |
-| Dosen pembimbing | `[TBD]` |
+| Dosen pembimbing | Semmy Willem Taju dan Stenly Richard Pungus |
 | Narasumber | Prof. Ronny Hansje Walean (Wakil Rektor I) dan Rooswita M. A. Loing (Sekretaris Kantor Wakil Rektor) |
 | Metode pengembangan | Prototype: Communication, Quick Planning, Modeling Quick Design, Construction of Prototype, Deployment Delivery and Feedback |
-| Teknologi | PHP dengan arsitektur MVC (termasuk PHP CLI worker), MySQL, Apache, Tailwind CSS v4 (CLI), Vanilla JavaScript (Fetch API); deploy di VPS dengan HTTPS |
-| Jadwal & tenggat | `[TBD]` |
-| Status | Tahap rancangan (revisi 20 Desember 2026). Belum ada implementasi; contoh Teaching Load FILKOM ([FILKOM_Teaching_Load.xlsx](./FILKOM_Teaching_Load.xlsx)) sudah dianalisis, data ruangan & seluruh fakultas terbaru belum diterima |
+| Teknologi | PHP dengan arsitektur MVC (termasuk PHP CLI worker), MySQL, Apache, Tailwind CSS v4 (CLI), Vanilla JavaScript (Fetch API); menggunakan versi terbaru yang paling stabil untuk semua tools; deploy di VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk) dengan HTTPS |
+| Jadwal & tenggat | Tenggat 4 bulan dari 23 Desember 2026 (23 April 2027) |
+| Status | Tahap fondasi repo & desain (revisi 23 Desember 2026). Repo Git (`https://github.com/onlyeciy/jadstar.git`), XAMPP, Composer (PhpSpreadsheet, Dompdf), dan Tailwind v4 CLI sudah disiapkan; contoh Teaching Load FILKOM ([FILKOM_Teaching_Load.xlsx](./skripsi/FILKOM_Teaching_Load.xlsx)) sudah dianalisis. Keputusan pemilik proyek: menggunakan sheet `RUANGAN` lama sebagai seeder awal, angka sementara FILKOM untuk default `Batas Beban Mengajar`, dan dataset D3 sintetis untuk pengujian skala seluruh fakultas |
 
 > [!NOTE]
 > Istilah kanonis proyek mengacu pada [GLOSSARY.md](./GLOSSARY.md). Keputusan arsitektur dan ruang lingkup kunci dicatat di [docs/adr/](./adr/).
@@ -54,12 +54,12 @@ Proyek memiliki dua tujuan:
 ### Dalam cakupan
 
 1. Login berbasis peran untuk **Admin**, **Pengelola Fakultas**, dan **Operator Akademik**.
-2. Pengelolaan data master oleh **Operator Akademik** (fakultas, program studi, semester `0–9+`, kurikulum, dosen termasuk `Ket. Dosen`, `max_load` per kategori, dosen *placeholder* sementara, **Preferensi Dosen** opsional, mata kuliah, ruangan & jenis ruangan, **Slot Waktu** resmi Unklab).
-3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), `Pola Sesi`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, dan tetapkan dosen dengan hitung `Ttl. Load` otomatis real-time).
+2. Pengelolaan data master oleh **Operator Akademik** (fakultas, program studi, semester `0–9+`, kurikulum, dosen termasuk `Ket. Dosen`, **Batas Beban Mengajar** default per kategori serta override opsional per individu dosen beserta catatan jabatan/tugas, dosen *placeholder* sementara, **Preferensi Dosen** opsional, mata kuliah, ruangan & jenis ruangan, **Slot Waktu** resmi Unklab).
+3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), `Pola Sesi`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, tetapkan dosen dengan hitung `Ttl. Load` otomatis real-time, lalu ajukan melalui siklus **Draft Teaching Load** → `Diajukan` → `Terverifikasi`).
 4. Pengaturan hard constraint (H1–H11) dan soft constraint (S1–S5) dengan bobot yang dapat dikonfigurasi.
 5. **Validasi Pra-Jadwal (*Pre-flight Check*)** sebelum GA dijalankan.
 6. Pembuatan jadwal otomatis dengan GA melalui proses latar belakang (**PHP CLI worker + tabel `ga_jobs` + polling progres**) ([ADR-0002](./adr/0002-async-cli-worker-for-ga-execution.md)).
-7. Evaluasi dan validasi jadwal dengan status **`Feasible`**, **`Feasible with Warnings`**, atau **`Not Feasible`** (disimpan sebagai Draft, tidak boleh dipublikasikan) ([ADR-0003](./adr/0003-preflight-check-and-draft-not-feasible.md)).
+7. Evaluasi dan validasi jadwal dengan status **`Feasible`**, **`Feasible with Warnings`**, atau **`Not Feasible`** (disimpan sebagai **Draft Jadwal**, tidak boleh dipublikasikan) ([ADR-0003](./adr/0003-preflight-check-and-draft-not-feasible.md)).
 8. **Edit manual tervalidasi real-time** dan **Penguncian Kelas (Lock)** untuk menangani perubahan jadwal pasca-terbit atau saat GA dijalankan ulang.
 9. Publikasi jadwal per fakultas, program studi, dosen, mata kuliah, ruangan, dan waktu, serta laporan **PDF** dan **Excel berformat SIU**.
 
@@ -81,7 +81,7 @@ Sistem memiliki tiga peran pengguna, masing-masing dengan hak akses dan dashboar
 | --- | --- |
 | **Admin** | Memelihara sistem dan mengelola akun pengguna |
 | **Pengelola Fakultas** | Menyusun dan mengajukan **Teaching Load** fakultasnya **secara interaktif di web** (pilih kurikulum, mata kuliah, paralel, **Grup Tandem**, **Pola Sesi**, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, dan tetapkan dosen dengan hitung `Ttl. Load` otomatis) |
-| **Operator Akademik** | Mengelola data master (termasuk **Slot Waktu**, batas `max_load` per `Ket. Dosen`, dan **Preferensi Dosen**), memverifikasi kelengkapan **Teaching Load**, mengatur constraint & bobot, menjalankan **Validasi Pra-Jadwal** dan GA, melakukan edit manual & **Lock**, serta mengevaluasi, mempublikasikan, dan mengekspor jadwal |
+| **Operator Akademik** | Mengelola data master (termasuk **Slot Waktu**, **Batas Beban Mengajar** default per `Ket. Dosen` + override opsional per individu dosen, dan **Preferensi Dosen**), memverifikasi kelengkapan **Teaching Load**, mengatur constraint & bobot, menjalankan **Validasi Pra-Jadwal** dan GA, melakukan edit manual & **Lock**, serta mengevaluasi, mempublikasikan, dan mengekspor jadwal |
 
 Wakil Rektor I dan Komite Akademik tetap berperan dalam proses persetujuan **Teaching Load** di luar sistem tanpa akun login di JADSTAR.
 
@@ -108,26 +108,27 @@ Berdasarkan analisis [FILKOM_Teaching_Load.xlsx](./FILKOM_Teaching_Load.xlsx) (2
 
 - **Prodi otomatis dari Kurikulum**: saat **Pengelola Fakultas** memilih kurikulum, kode prodi terisi otomatis (tidak ditebak dari awalan kode mata kuliah).
 - **`Semester` fleksibel (`0–9+` atau kosong)**: menampung kelas dasar/matrikulasi (`0`, mis. `Mathematics`) dan mata kuliah pilihan/lanjut (`9`).
-- **Dropdown baku `Ket. Dosen`**: pilihan terstandar **`Indeks`**, **`Tetap non-indeks`**, dan **`Staf`** (mencegah variasi penulisan seperti `Staf`/`Staff`), masing-masing memiliki batas **`max_load`** sendiri yang dikonfigurasi **Operator Akademik** (di data FILKOM: maks `Tetap non-indeks` 17, `Indeks` 16, `Staf` 6).
+- **Dropdown baku `Ket. Dosen` & **Batas Beban Mengajar** efektif**: pilihan terstandar **`Indeks`**, **`Tetap non-indeks`**, dan **`Staf`** (mencegah variasi penulisan seperti `Staf`/`Staff`), masing-masing memiliki nilai default `max_load` yang dikonfigurasi **Operator Akademik** (di data FILKOM: maks `Tetap non-indeks` 17, `Indeks` 16, `Staf` 6). Selain default kategori, **Operator Akademik** dapat mengisi override opsional per individu dosen (`max_load_override` + `catatan_load`, mis. Kaprodi, Dekan, atau tugas riset), sehingga batas efektif yang dipakai sistem adalah `COALESCE(max_load_override, max_load_default)`.
 - **Dukungan dosen *placeholder***: mengizinkan entri dosen sementara (mis. `New Teacher 1`) yang mudah diganti ke dosen definitif tanpa menghapus kelas.
-- **`Ttl. Load` otomatis real-time**: dihitung otomatis saat kelas ditambahkan ke dosen, beserta peringatan H11 jika melewati `max_load`.
+- **`Ttl. Load` otomatis real-time**: dihitung otomatis saat kelas ditambahkan ke dosen, beserta peringatan H11 jika melewati **Batas Beban Mengajar** efektif dosen.
 - **Grup Tandem eksplisit (`tandem_group_id`)**: kelas gabungan lintas 2–4 prodi (termasuk beda kode/nama MK, mis. `Basic Computer Skill` + `Beginner Keyboarding`) dikelompokkan langsung lewat UI tanpa bergantung urutan baris.
 - **Pemisahan kelas non-reguler (`perlu_dijadwalkan`)**: mata kuliah yang tidak memakai ruang kelas reguler (di data FILKOM: `Skripsi = Yes` seperti `Research Project I/II` dengan Load `1,5`, serta 12 baris MBKM/Magang/Independent Study dengan `SKS = 8` atau `4`) otomatis bertanda `perlu_dijadwalkan = Tidak` sehingga tetap dihitung pada beban dosen tetapi **tidak** masuk kromosom GA.
-- **Pemetaan ruangan terbaru**: daftar ruangan & label `Charge Lab` (`No`, `General Comp.`, `Keyboarding`, `DKV Comp.`, `BYOD Computer Lab`) pada file contoh tidak selaras dengan nama ruangan di sheet `RUANGAN` lama — **pemetaan resmi menunggu daftar ruangan terbaru Unklab (`[TBD]`)**.
+- **Pemetaan ruangan awal & pembaruan**: data ruangan pada sheet `RUANGAN` lama di `FILKOM_Teaching_Load.xlsx` digunakan sementara sebagai seeder awal selama pengembangan dan pengujian awal (P1–P5) dengan penamaan diselaraskan ke label `Charge Lab` (`No`, `General Comp.`, `Keyboarding`, `DKV Comp.`, `BYOD Computer Lab`). Pemetaan resmi terbaru dari Unklab tetap dicatat sebagai pembaruan data master non-blocking menjelang pengujian nyata/deployment.
+- **Siklus status Teaching Load**: pengajuan oleh **Pengelola Fakultas** mengikuti alur **`Draft Teaching Load` → `Diajukan` → `Terverifikasi`** (terpisah dari **Draft Jadwal** pada hasil penjadwalan).
 
 ### Alur pembuatan jadwal
 
 1. **Validasi Pra-Jadwal (*Pre-flight Check*) dijalankan otomatis oleh sistem** setiap kali **Operator Akademik** menekan *Generate Jadwal* (dan juga tersedia tombol cek manual opsional *Cek Kesiapan Data* setelah **Teaching Load** selesai disusun):
    - Memeriksa kelengkapan atribut wajib (dosen, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, **Pola Sesi**) untuk seluruh kelas dengan `perlu_dijadwalkan = Ya`.
    - Memeriksa kelayakan kasar kapasitas (jumlah jam kelas per jenis ruangan vs total kapasitas slot ruangan jenis tersebut; `estimasi_peserta` terbesar vs ruangan terbesar yang sesuai jenisnya).
-   - Memeriksa batas total load dosen (H11, mengacu `max_load` per `Ket. Dosen`) dan total jam mengajar dosen vs slot waktu tersedia.
+   - Memeriksa batas total load dosen (H11, mengacu **Batas Beban Mengajar** efektif dosen: default `Ket. Dosen` atau override khusus per individu dosen) dan total jam mengajar dosen vs slot waktu tersedia.
    - Jika ditemukan *blocker* kritis, GA otomatis ditahan hingga data diperbaiki (atau di-*override* khusus H11 oleh **Operator Akademik**).
 2. Jika lolos validasi, Controller membuat baris baru pada `ga_jobs` dan memicu worker PHP CLI di latar belakang (kelas berstatus **Lock** dipertahankan tetap).
 3. Browser melakukan polling progres (`status`, `current_generation`, `best_fitness`, `hard_violations`) melalui Fetch API.
 4. Worker menjalankan evolusi GA lalu memvalidasi solusi terbaik terhadap hard constraint dan soft constraint, menetapkan status:
    - **`Feasible`**: `H(s) = 0` dan `S(s) ≤ ambang_warning` (default `0,30`, dapat dikonfigurasi).
    - **`Feasible with Warnings`**: `H(s) = 0` dan `S(s) > ambang_warning` (layak dipublikasikan setelah ditinjau).
-   - **`Not Feasible`**: `H(s) > 0` (**disimpan sebagai Draft** beserta daftar konflik per hard constraint; **tidak dapat dipublikasikan** sebelum `H(s) = 0`).
+   - **`Not Feasible`**: `H(s) > 0` (**disimpan sebagai Draft Jadwal** beserta daftar konflik per hard constraint; **tidak dapat dipublikasikan** sebelum `H(s) = 0`).
 5. **Operator Akademik** dapat langsung mempublikasikan jadwal layak, melakukan **edit manual tervalidasi real-time**, atau memberi **Lock** pada kelas yang sudah rapi lalu menjalankan ulang GA untuk kelas sisanya.
 
 ## Rancangan Genetic Algorithm
@@ -149,7 +150,7 @@ Berdasarkan buku panduan akademik Universitas Klabat, pilihan **Pola Sesi** disi
 | 5 | 2 | 2,5 jam |
 | 6 | 3 | 2 jam |
 
-Setiap **Slot Waktu** resmi menyertakan jeda persiapan/absensi 10 menit di awal jam kelas (contoh yang disebut tim: `07.10–08.30` untuk kelas 1 jam `[perlu verifikasi durasi 80 vs 50 menit saat input tabel master]`, dan `08.10–10.00` untuk kelas 2 jam). Karena blok resmi bervariasi dan mencakup durasi 1,5 serta 2,5 jam, waktu direpresentasikan lewat tabel master **Slot Waktu** yang dapat dikonfigurasi.
+Setiap **Slot Waktu** resmi menyertakan jeda persiapan/absensi 10 menit di awal jam kelas — misalnya untuk blok **1,5 jam (90 menit)** pada `07.00–08.30`, `07.00–07.10` digunakan untuk absensi dan persiapan kelas, lalu `07.10–08.30` (80 menit) untuk sesi pembelajaran. Seluruh durasi pada **Pola Sesi** (1, 1,5, 2, dan 2,5 jam) dipetakan ke tabel master **Slot Waktu** resmi yang dapat dikonfigurasi.
 
 ### Fungsi penalti dan fitness
 
@@ -179,7 +180,7 @@ f(s) = W_H \cdot H(s) + S(s)
 | H8 | Kesesuaian jenis ruangan | Jenis ruangan sesuai `kebutuhan_jenis_ruangan` yang diisi di **Teaching Load** |
 | H9 | Durasi perkuliahan | Durasi alokasi sesuai **Pola Sesi** kelas |
 | H10 | Validitas slot waktu | Seluruh sesi berada pada **Slot Waktu** resmi yang aktif di data master |
-| H11 | Batas total load dosen | Total load dosen tidak melebihi batas maksimum sesuai kategori `Ket. Dosen` (`Indeks`, `Tetap non-indeks`, `Staf`); **dicek saat input Teaching Load & Validasi Pra-Jadwal** (bukan lewat mutasi GA), tetap tercatat sebagai pelanggaran jika di-*override* **Operator Akademik** |
+| H11 | Batas total load dosen | Total load dosen tidak melebihi **Batas Beban Mengajar** efektif dosen (default kategori `Ket. Dosen`: `Indeks`, `Tetap non-indeks`, `Staf`, atau override khusus per individu dosen beserta catatan jabatan/tugas); **dicek saat input Teaching Load & Validasi Pra-Jadwal** (bukan lewat mutasi GA), tetap tercatat sebagai pelanggaran jika di-*override* **Operator Akademik** |
 
 *Catatan:* bentrok mahasiswa individual tidak dimasukkan ke hard maupun soft constraint karena sistem kontrak Unklab berbasis prasyarat dan kurikulum prodi tanpa KRS di dalam JADSTAR.
 
@@ -194,6 +195,25 @@ Bobot berikut adalah **nilai awal berbasis prioritas hasil wawancara** dan dapat
 | S3 | Kepadatan jadwal dosen | 0,20 |
 | S4 | Distribusi jadwal dosen | 0,15 |
 | S5 | Distribusi mata kuliah | 0,20 |
+
+**Rumus normalisasi awal `S1–S5 ∈ [0,1]`** (nilai awal yang dapat disesuaikan kembali saat kalibrasi P1/uji data jika hasil dirasa kurang sesuai):
+
+- `S(s) = 0,20 * S1(s) + 0,25 * S2(s) + 0,20 * S3(s) + 0,15 * S4(s) + 0,20 * S5(s)`, sehingga `S(s) ∈ [0,1]`.
+- Aturan umum: jika penyebut bernilai `0` (misalnya tidak ada preferensi yang diisi), nilai `Si(s) = 0`.
+- `S1(s)`: jumlah kelas yang tidak sesuai preferensi waktu dibagi total kelas dari dosen yang mengisi preferensi waktu.
+- `S2(s)`: jumlah kelas yang tidak sesuai preferensi ruangan dibagi total kelas dari dosen yang mengisi preferensi ruangan.
+- `S3(s)`: jumlah slot kosong di antara kelas pada hari yang sama (dijumlah per dosen) dibagi total pasangan jeda potensial pada hari yang sama.
+- `S4(s)`: jumlah `max(0, beban jam hari terpadat - rata-rata ideal)` per dosen dibagi total jam mengajar seluruh dosen.
+- `S5(s)`: jumlah slot waktu yang melebihi batas kelas rata-rata per slot dibagi total kelas reguler terjadwal.
+
+### Asumsi, prioritas, performa, dan keandalan (keputusan 23 Desember 2026)
+
+- **Asumsi eksplisit:** Data `pre-registration` selalu tersedia untuk mengisi `estimasi_peserta`.
+- **Prioritas kebutuhan:** Menggunakan skema `Tinggi / Sedang / Rendah`. Karena seluruh kebutuhan produk `PR-001` sampai `PR-028` termasuk fungsi utama sistem, seluruhnya berprioritas **`Tinggi`**.
+- **Batas default `Batas Beban Mengajar` sementara:** Mengacu pada pola data FILKOM (`Tetap non-indeks`: `17`, `Indeks`: `16`, `Staf`: `6`) dan tetap dapat diubah maupun di-*override* per dosen oleh **Operator Akademik**.
+- **Dataset pengujian D3:** Menggunakan **dataset D3 sintetis** berbasis daftar resmi fakultas dan program studi Unklab dengan pola diturunkan dari data FILKOM.
+- **Target performa numerik awal:** Waktu respons HTTP biasa (tanpa eksekusi GA) `≤ 3 detik`; durasi eksekusi GA awal untuk 100 generasi pada VPS 2 vCPU/2 GB RAM: D1 `≤ 10 detik`, D2 `≤ 60 detik`, D3 `≤ 5 menit` per run (dapat disesuaikan setelah benchmark 90-run).
+- **Target keandalan/ketersediaan:** Sistem tersedia selama periode penyusunan jadwal dan pengujian (*best-effort* di VPS tunggal tanpa target SLA formal 24/7); backup database MySQL dilakukan harian secara otomatis (`mysqldump`) atau sebelum rilis/perubahan besar; pemulihan worker PHP CLI menandai job yang terhenti atau *timeout* sebagai `failed` beserta pesan error di tabel `ga_jobs` tanpa mengganggu data **Teaching Load** maupun jadwal yang sudah dipublikasikan.
 
 ### Operator dan parameter GA (nilai awal)
 
@@ -226,13 +246,13 @@ Pengembangan memakai model prototype sehingga hasil implementasi diperlihatkan k
 - **Data kualitatif**: wawancara terstruktur (11 pertanyaan; 2 wawancara sudah tercatat dengan Warek I dan Sekretaris Warek I) serta catatan umpan balik pengguna pada iterasi prototype/UAT.
 - **Data kuantitatif**: hasil 90 run pengujian performa GA dan skor kuesioner Likert pada UAT.
 
-Data sekunder adalah [FILKOM_Teaching_Load.xlsx](./FILKOM_Teaching_Load.xlsx) (skala D2 satu fakultas: 225 baris, 33 dosen, prodi IF/SI/DKV) sebagai referensi struktur data dan pengujian awal; daftar ruangan terbaru Unklab dan data seluruh fakultas (D3) masih menunggu.
+Data sekunder adalah [FILKOM_Teaching_Load.xlsx](./skripsi/FILKOM_Teaching_Load.xlsx) (skala D2 satu fakultas: 225 baris, 33 dosen, prodi IF/SI/DKV) sebagai referensi struktur data dan pengujian awal. Jika data riil seluruh fakultas (D3) tidak dapat diperoleh karena izin, pengujian performa dan benchmark 90-run akan menggunakan **dataset D3 sintetis** yang dibangun berdasarkan **jumlah dan daftar resmi fakultas serta program studi di Universitas Klabat** dengan pola kelas/beban diturunkan dari `FILKOM_Teaching_Load.xlsx` — dan hal ini diungkapkan secara transparan dalam laporan.
 
 ## Rencana pengujian
 
 | Jenis | Tujuan | Cakupan | Instrumen / Ambang lulus |
 | --- | --- | --- | --- |
-| **Black Box Testing** | Memastikan seluruh fungsi berjalan sesuai spesifikasi | Login per peran, data master & **Slot Waktu**, `max_load` per `Ket. Dosen`, **Preferensi Dosen**, penyusun **Teaching Load** interaktif (termasuk **Grup Tandem** & `perlu_dijadwalkan`), constraint & bobot, **Validasi Pra-Jadwal**, GA async + polling progres, edit manual & **Lock**, status `Feasible` / `Feasible with Warnings` / `Not Feasible`, publikasi, ekspor PDF & Excel berformat SIU | Tabel skenario *input → output diharapkan → Lulus/Gagal*; ambang lulus: **100% skenario fungsi utama lulus** tanpa error fatal |
+| **Black Box Testing** | Memastikan seluruh fungsi berjalan sesuai spesifikasi | Login per peran, data master & **Slot Waktu**, **Batas Beban Mengajar** (default `Ket. Dosen` & override per dosen), **Preferensi Dosen**, penyusun **Teaching Load** interaktif (termasuk **Grup Tandem**, `perlu_dijadwalkan`, dan siklus **Draft Teaching Load** → `Diajukan` → `Terverifikasi`), constraint & bobot, **Validasi Pra-Jadwal**, GA async + polling progres, edit manual & **Lock**, status `Feasible` / `Feasible with Warnings` / `Not Feasible` (**Draft Jadwal**), publikasi, ekspor PDF & Excel berformat SIU | Tabel skenario *input → output diharapkan → Lulus/Gagal*; ambang lulus: **100% skenario fungsi utama lulus** tanpa error fatal |
 | **User Acceptance Testing (UAT)** | Mengukur penerimaan pengguna terhadap alur dan tampilan sistem | 1 **Admin**, 1 **Operator Akademik** (Sekretaris Warek I), dan minimal 2–3 **Pengelola Fakultas** (perwakilan Kaprodi/Dekan) | Kuesioner skala Likert 1–5 (fungsionalitas, kemudahan pakai, kesesuaian alur, kejelasan laporan) + catatan feedback kualitatif; ambang lulus: **rata-rata ≥ 3,5 (≥ 70%)** |
 | **GA Performance Testing** | Menilai ketercapaian jadwal valid (`H(s) = 0`), konvergensi, dan waktu komputasi GA | 3 skala data (D1 satu prodi, D2 satu fakultas, D3 seluruh fakultas) × 3 ukuran populasi (15, 30, 60) × 10 pengulangan (*seed* 1–10) = **90 run** | Statistik deskriptif (rata-rata, min, maks, simpangan baku) tanpa kewajiban baseline manual |
 
@@ -250,12 +270,12 @@ Metrik **GA Performance Testing**:
 | Desain | Figma | 126.11.7 |
 | Backend | PHP | 8.5.11 |
 | Frontend | HTML, CSS, JavaScript | HTML5, CSS3, ES2025 (Vanilla JS + Fetch API) |
-| Framework CSS | Tailwind CSS (Tailwind CLI) | v4 (`[TBD]` versi minor & Node.js) |
-| Library backend | PhpSpreadsheet, Dompdf | `[TBD]` |
-| Database | MySQL | `[TBD]` |
+| Framework CSS | Tailwind CSS (Tailwind CLI) | v4 (versi terbaru yang paling stabil; Node.js versi terbaru yang paling stabil) |
+| Library backend | PhpSpreadsheet, Dompdf | Versi terbaru yang paling stabil |
+| Database | MySQL | Versi terbaru yang paling stabil |
 | Web server | Apache HTTP Server | 2.4.70 |
 | Server lokal | XAMPP | 8.5.12 |
-| Server produksi | VPS | `[TBD]` (wajib mendukung PHP CLI worker) |
+| Server produksi | VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB) | Dukungan PHP CLI worker diverifikasi saat setup VPS |
 
 Perangkat keras pengembangan: Acer Aspire A315-23, AMD Ryzen 3 3250U (2,60 GHz), RAM 8 GB, AMD Radeon Vega 3.
 
@@ -263,24 +283,23 @@ Perangkat keras pengembangan: Acer Aspire A315-23, AMD Ryzen 3 3250U (2,60 GHz),
 
 ### Risiko & item terbuka yang perlu dipantau
 
-1. **Daftar ruangan & pemetaan jenis ruangan resmi terbaru belum diterima (`[TBD]`).** Sheet `RUANGAN` pada file contoh `FILKOM_Teaching_Load.xlsx` tidak lagi selaras dengan nama/jenis ruangan Unklab saat ini (dan ada ruangan tanpa kapasitas serta label `DKV Comp.`/`BYOD` yang tidak cocok). Data ruangan baru wajib diperoleh sebelum pengujian nyata.
-2. **Data lengkap seluruh fakultas (D3) belum diterima.** Kalibrasi ukuran populasi, batas generasi, dan durasi runtime riil di VPS/laptop baru bisa dipastikan setelah data D3 masuk.
-3. **Verifikasi jam detail Slot Waktu Unklab.** Perlu memastikan apakah contoh `07.10–08.30` untuk kelas 1 jam benar berdurasi 80 menit atau `07.10–08.00` (50 menit + 10 menit jeda awal).
-4. **Metadata proyek & batas resmi `max_load` belum lengkap.** Nama dosen pembimbing, jadwal pengerjaan, tenggat, dan batas resmi `max_load` per `Ket. Dosen` masih `[TBD]`.
-5. **Risiko pertanyaan sidang terkait perbandingan manual.** Karena baseline jadwal manual tidak diwajibkan, pastikan rumusan masalah, tujuan, dan kesimpulan tidak menjanjikan klaim *"lebih optimal/efisien daripada proses manual"* secara kuantitatif.
+1. **Daftar ruangan terbaru Unklab belum diterima (non-blocking untuk P1–P5).** Diputuskan menggunakan sheet `RUANGAN` pada `FILKOM_Teaching_Load.xlsx` yang ada sekarang sebagai seeder awal dengan penamaan diselaraskan; pembaruan nama/kapasitas terbaru dapat dilakukan kapan saja di data master.
+2. **Dataset pengujian skala seluruh fakultas (D3).** Diputuskan menggunakan **dataset D3 sintetis** berbasis daftar resmi jumlah dan nama fakultas/prodi Unklab (pola diturunkan dari data FILKOM) untuk kalibrasi dan benchmark 90-run, dengan pengungkapan transparan pada laporan skripsi.
+3. **Batas default `max_load` & metadata proyek (diperbarui 23 Desember 2026).** Dosen pembimbing adalah Semmy Willem Taju dan Stenly Richard Pungus; tenggat proyek 23 April 2027 (4 bulan dari 23 Desember 2026); default awal `Ket. Dosen` memakai angka sementara FILKOM (`Tetap non-indeks` 17, `Indeks` 16, `Staf` 6) dan dapat diubah atau di-*override* per dosen oleh **Operator Akademik**. Dukungan PHP CLI worker pada VPS IDCloudHost masih perlu diverifikasi saat setup VPS.
+4. **Risiko pertanyaan sidang terkait perbandingan manual.** Karena baseline jadwal manual tidak diwajibkan, pastikan rumusan masalah, tujuan, dan kesimpulan tidak menjanjikan klaim *"lebih optimal/efisien daripada proses manual"* secara kuantitatif.
 
 ### Checklist perbaikan untuk disalin ke dokumen proposal skripsi asli
 
 - [ ] Selaraskan rumusan masalah, tujuan, dan batasan: masukkan **penyusun Teaching Load interaktif di web**, **ekspor Excel berformat SIU (tanpa impor Excel)**, **edit manual + Lock**, **Validasi Pra-Jadwal**, **GA asinkron (PHP CLI)**; hapus klaim penghapusan penuh waktu input SIU dan klaim perbandingan manual.
 - [ ] Ganti istilah peran **Akademik** → **Operator Akademik** dan **Kaprodi dan Dekan** → **Pengelola Fakultas** di seluruh bab & diagram.
 - [ ] Perbarui stack UI menjadi **Tailwind CSS v4 (CLI) + Vanilla JS (Fetch API)**; hapus seluruh penyebutan **Bootstrap 5** dan **jQuery 3.0.0**.
-- [ ] Perbarui daftar hard constraint menjadi **H1–H11** (H1 kurikulum prodi, H2 periode semester aktif, H4 lintas fakultas, H11 batas total load per `Ket. Dosen` di pra-jadwal) dan seragamkan **`W_H = 10` tunggal** antara Bab 2 dan Bab 3.
-- [ ] Tambahkan aturan **Grup Tandem** (`tandem_group_id`), flag **`perlu_dijadwalkan`** (pemisahan Skripsi & MBKM/Magang/Independent Study), serta dukungan `Semester 0–9+` dan dosen *placeholder*.
-- [ ] Tambahkan tabel **Pola Sesi** Unklab (1–6 SKS) dan penjelasan jeda 10 menit pada **Slot Waktu**.
-- [ ] Tambahkan definisi tegas status **`Feasible`**, **`Feasible with Warnings`**, dan **`Not Feasible`** (disimpan sebagai Draft, diblokir dari publikasi).
+- [ ] Perbarui daftar hard constraint menjadi **H1–H11** (H1 kurikulum prodi, H2 periode semester aktif, H4 lintas fakultas, H11 **Batas Beban Mengajar** efektif dosen: default `Ket. Dosen` atau override khusus per individu dosen di pra-jadwal) dan seragamkan **`W_H = 10` tunggal** antara Bab 2 dan Bab 3.
+- [ ] Tambahkan aturan **Grup Tandem** (`tandem_group_id`), flag **`perlu_dijadwalkan`** (pemisahan Skripsi & MBKM/Magang/Independent Study), siklus **Draft Teaching Load** → `Diajukan` → `Terverifikasi`, serta dukungan `Semester 0–9+` dan dosen *placeholder*.
+- [ ] Tambahkan tabel **Pola Sesi** Unklab (1–6 SKS) dan aturan jeda 10 menit pada **Slot Waktu** (contoh blok 1,5 jam / 90 menit: `07.00–07.10` absen/persiapan + `07.10–08.30` sesi pembelajaran).
+- [ ] Tambahkan definisi tegas status **`Feasible`**, **`Feasible with Warnings`**, dan **`Not Feasible`** (disimpan sebagai **Draft Jadwal**, diblokir dari publikasi).
 - [ ] Ubah pernyataan jenis data penelitian di Bab 3.5.1 menjadi **metode campuran** (kualitatif + kuantitatif).
 - [ ] Lengkapi rancangan **Black Box Testing** dan **UAT** (skenario, jumlah responden, skala Likert, ambang lulus).
 - [ ] Perbaiki **Tabel 3.12**: samakan ruangan Parent 2 (C3) untuk G1 dan G2 agar konsisten dengan Tabel 3.6 (R1 dan R3, bukan R3 dan R1).
 - [ ] Ganti seluruh notasi **`P(s)`** pada contoh perhitungan Bab 3.3.3 menjadi **`f(s)`**.
 - [ ] Catat dasar penetapan **bobot awal S1–S5** dan bahwa parameter GA dapat dikonfigurasi.
-- [ ] Isi metadata `[TBD]`: dosen pembimbing, jadwal proyek, tenggat, versi Node.js/MySQL/PhpSpreadsheet/Dompdf, rincian VPS, daftar resmi ruangan terbaru, dan batas resmi `max_load` per `Ket. Dosen`.
+- [x] Isi metadata proyek: dosen pembimbing (Semmy Willem Taju dan Stenly Richard Pungus), tenggat (23 April 2027), kebijakan versi terbaru paling stabil, rincian VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk), penggunaan sheet `RUANGAN` saat ini, dataset D3 sintetis, dan angka sementara `max_load` per `Ket. Dosen`. Verifikasi teknis PHP CLI worker dilakukan saat setup VPS.

@@ -1,0 +1,926 @@
+[
+  {
+    "id": "F001",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "JADSTAR: Sistem Penjadwalan Mata Kuliah Otomatis Menggunakan Genetic Algorithm di Universitas Klabat"
+  },
+  {
+    "id": "F002",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "JADSTAR adalah sistem web yang menyusun jadwal mata kuliah Universitas Klabat secara otomatis dengan Genetic Algorithm (GA), menggantikan penyusunan manual di Microsoft Excel yang selama ini memakan waktu sekitar 1–2 minggu pada tahap penjadwalan (dari total alur ±1 bulan)."
+  },
+  {
+    "id": "F003",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "Proposal skripsi, mata kuliah Research Project 1, Program Studi Informatika, Fakultas Ilmu Komputer"
+  },
+  {
+    "id": "F004",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "Prayshe Sabathini Ibrahim (NIM 105022210121) dan Jovanka Tangkilisan (NIM 105022210102)"
+  },
+  {
+    "id": "F005",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "Prof. Ronny Hansje Walean (Wakil Rektor I) dan Rooswita M. A. Loing (Sekretaris Kantor Wakil Rektor)"
+  },
+  {
+    "id": "F006",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "Prototype: Communication, Quick Planning, Modeling Quick Design, Construction of Prototype, Deployment Delivery and Feedback"
+  },
+  {
+    "id": "F007",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Kedua narasumber menyebut penyusunan jadwal manual dan input satu per satu ke Sistem Informasi Unklab (SIU) sebagai proses yang paling menyita waktu."
+  },
+  {
+    "id": "F008",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "1. Kaprodi dan Dekan menyusun teaching load (1–2 minggu)."
+  },
+  {
+    "id": "F009",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "2. Warek 1 memeriksa teaching load, lalu Komite Akademik memutuskannya."
+  },
+  {
+    "id": "F010",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "3. Fakultas mengusulkan teaching load yang disetujui di SIU."
+  },
+  {
+    "id": "F011",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "4. Sekretaris Warek 1 mengalokasikan ruangan, hari, dan jam secara manual di Excel, lalu memasukkannya ke menu scheduling SIU (1–2 minggu)."
+  },
+  {
+    "id": "F012",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Total waktu seluruh alur sekitar satu bulan."
+  },
+  {
+    "id": "F013",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Kapasitas ruangan tidak cukup karena pendaftar melebihi estimasi pre-registration, sehingga jadwal dipindah di awal semester."
+  },
+  {
+    "id": "F014",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Jadwal menumpuk pada jam 08.30–12.00 karena fakultas atau dosen menghindari jam 07.00."
+  },
+  {
+    "id": "F015",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Kelas paralel dibuka atau digabung mendadak."
+  },
+  {
+    "id": "F016",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Mata kuliah tandem dipakai bersama dua hingga empat program studi."
+  },
+  {
+    "id": "F017",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "Jadwal berubah setelah terbit: tukar ruangan, mata kuliah susulan, dan pergeseran jadwal agar mahasiswa tidak bentrok."
+  },
+  {
+    "id": "F018",
+    "file": "SPEC.md",
+    "lokasi": "Problem Statement (Pernyataan Masalah)",
+    "kutipan": "Penyusunan **Teaching Load** berbasis spreadsheet rawan data tidak seragam (misalnya variasi penulisan kategori dosen, nama ruangan yang tidak selaras, serta penandaan kelas tandem yang hanya bergantung pada urutan baris) dan tidak memiliki validasi beban mengajar dosen maupun kelayakan ruang secara otomatis."
+  },
+  {
+    "id": "F019",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "kontrak mata kuliah mahasiswa tidak dibatasi paket semester maupun program studi; selama prasyarat terpenuhi dan mata kuliah ada dalam kurikulum prodi, mahasiswa dapat mengontraknya. Karena itu, bentrok mahasiswa individual baru diketahui pada tahap KRS (di luar cakupan)."
+  },
+  {
+    "id": "F020",
+    "file": "project_brief.md",
+    "lokasi": "Latar belakang dan masalah",
+    "kutipan": "karena integrasi langsung ke SIU berada di luar cakupan, JADSTAR **tidak** mengklaim menghapus seluruh waktu input manual ke SIU. Efisiensi waktu difokuskan pada penyusunan **Teaching Load** interaktif di web, otomatisasi penyusunan jadwal dengan GA, serta **ekspor Excel berformat SIU** (mengisi kolom `Room`, `Day`, `Start`, `End` sesuai struktur Teaching Load)"
+  },
+  {
+    "id": "F021",
+    "file": "project_brief.md",
+    "lokasi": "Tujuan dan ruang lingkup",
+    "kutipan": "1. Merancang dan membangun sistem penjadwalan mata kuliah otomatis JADSTAR berbasis web di Universitas Klabat."
+  },
+  {
+    "id": "F022",
+    "file": "project_brief.md",
+    "lokasi": "Tujuan dan ruang lingkup",
+    "kutipan": "2. Menerapkan Genetic Algorithm di dalam JADSTAR untuk menghasilkan jadwal mata kuliah yang valid (`H(s) = 0`) serta mengevaluasi performa algoritmanya pada tiga skala data."
+  },
+  {
+    "id": "F023",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "Tabel skenario *input → output diharapkan → Lulus/Gagal*; ambang lulus: **100% skenario fungsi utama lulus** tanpa error fatal"
+  },
+  {
+    "id": "F024",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "1 **Admin**, 1 **Operator Akademik** (Sekretaris Warek I), dan minimal 2–3 **Pengelola Fakultas** (perwakilan Kaprodi/Dekan)"
+  },
+  {
+    "id": "F025",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "Kuesioner skala Likert 1–5 (fungsionalitas, kemudahan pakai, kesesuaian alur, kejelasan laporan) + catatan feedback kualitatif; ambang lulus: **rata-rata ≥ 3,5 (≥ 70%)**"
+  },
+  {
+    "id": "F026",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "3 skala data (D1 satu prodi, D2 satu fakultas, D3 seluruh fakultas) × 3 ukuran populasi (15, 30, 60) × 10 pengulangan (*seed* 1–10) = **90 run**"
+  },
+  {
+    "id": "F027",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "Validitas jadwal: nilai fitness, pelanggaran hard constraint, penalti soft constraint, dan tingkat keberhasilan (% run dengan `H(s) = 0`)."
+  },
+  {
+    "id": "F028",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "Fitness progression: fitness terbaik dan rata-rata populasi per generasi."
+  },
+  {
+    "id": "F029",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "Convergence behavior: generasi saat jadwal valid pertama muncul, generasi saat fitness berhenti membaik, dan alasan berhenti."
+  },
+  {
+    "id": "F030",
+    "file": "project_brief.md",
+    "lokasi": "Rencana pengujian",
+    "kutipan": "Runtime dari inisialisasi hingga jadwal terbaik."
+  },
+  {
+    "id": "F031",
+    "file": "GLOSSARY.md",
+    "lokasi": "Peran",
+    "kutipan": "Pengguna yang memelihara sistem dan mengelola akun pengguna untuk seluruh peran."
+  },
+  {
+    "id": "F032",
+    "file": "GLOSSARY.md",
+    "lokasi": "Peran",
+    "kutipan": "Staf Kantor Wakil Rektor I (Sekretaris Wakil Rektor I) yang mengelola data master, memverifikasi kelengkapan **Teaching Load**, mengatur constraint, menjalankan **Validasi Pra-Jadwal** dan Genetic Algorithm, melakukan penyesuaian akhir, serta mempublikasikan dan mengekspor jadwal."
+  },
+  {
+    "id": "F033",
+    "file": "GLOSSARY.md",
+    "lokasi": "Peran",
+    "kutipan": "Peran gabungan untuk Kaprodi dan Dekan yang menyusun dan mengajukan **Teaching Load** fakultasnya secara interaktif di web."
+  },
+  {
+    "id": "F034",
+    "file": "project_brief.md",
+    "lokasi": "Pengguna dan pemangku kepentingan",
+    "kutipan": "Wakil Rektor I dan Komite Akademik tetap berperan dalam proses persetujuan **Teaching Load** di luar sistem tanpa akun login di JADSTAR."
+  },
+  {
+    "id": "F035",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "1. Login berbasis peran untuk **Admin**, **Pengelola Fakultas**, dan **Operator Akademik**."
+  },
+  {
+    "id": "F036",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "2. Pengelolaan data master oleh **Operator Akademik** (fakultas, program studi, semester `0–9+`, kurikulum, dosen termasuk `Ket. Dosen`, **Batas Beban Mengajar** default per kategori serta override opsional per individu dosen beserta catatan jabatan/tugas, dosen *placeholder* sementara, **Preferensi Dosen** opsional, mata kuliah, ruangan & jenis ruangan, **Slot Waktu** resmi Unklab)."
+  },
+  {
+    "id": "F037",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), `Pola Sesi`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, tetapkan dosen dengan hitung `Ttl. Load` otomatis real-time, lalu ajukan melalui siklus **Draft Teaching Load** → `Diajukan` → `Terverifikasi`)."
+  },
+  {
+    "id": "F038",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "4. Pengaturan hard constraint (H1–H11) dan soft constraint (S1–S5) dengan bobot yang dapat dikonfigurasi."
+  },
+  {
+    "id": "F039",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "5. **Validasi Pra-Jadwal (*Pre-flight Check*)** sebelum GA dijalankan."
+  },
+  {
+    "id": "F040",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "6. Pembuatan jadwal otomatis dengan GA melalui proses latar belakang (**PHP CLI worker + tabel `ga_jobs` + polling progres**)"
+  },
+  {
+    "id": "F041",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "7. Evaluasi dan validasi jadwal dengan status **`Feasible`**, **`Feasible with Warnings`**, atau **`Not Feasible`** (disimpan sebagai **Draft Jadwal**, tidak boleh dipublikasikan)"
+  },
+  {
+    "id": "F042",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "8. **Edit manual tervalidasi real-time** dan **Penguncian Kelas (Lock)** untuk menangani perubahan jadwal pasca-terbit atau saat GA dijalankan ulang."
+  },
+  {
+    "id": "F043",
+    "file": "project_brief.md",
+    "lokasi": "Dalam cakupan",
+    "kutipan": "9. Publikasi jadwal per fakultas, program studi, dosen, mata kuliah, ruangan, dan waktu, serta laporan **PDF** dan **Excel berformat SIU**."
+  },
+  {
+    "id": "F044",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "Penjadwalan kegiatan akademik lain, termasuk ujian UTS dan UAS."
+  },
+  {
+    "id": "F045",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "Perbandingan GA dengan metode optimasi lain maupun kewajiban perbandingan kuantitatif terhadap jadwal manual semester lalu *(opsional jika data tersedia)*."
+  },
+  {
+    "id": "F046",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "Proses Kartu Rencana Studi (KRS) dan deteksi bentrok mahasiswa individual."
+  },
+  {
+    "id": "F047",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "Integrasi API atau basis data langsung dengan SIU."
+  },
+  {
+    "id": "F048",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "**Impor Excel** data master maupun **Teaching Load** (dihapus agar sistem lebih sederhana; penyusunan dilakukan langsung secara interaktif di web"
+  },
+  {
+    "id": "F049",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "Alur status persetujuan eksternal Wakil Rektor I dan Komite Akademik *(ditunda untuk iterasi berikutnya)*."
+  },
+  {
+    "id": "F050",
+    "file": "project_brief.md",
+    "lokasi": "Di luar cakupan",
+    "kutipan": "Algoritma regenerasi parsial khusus (kebutuhan perubahan ditangani melalui **Lock** + jalankan ulang GA atau edit manual tervalidasi)."
+  },
+  {
+    "id": "F051",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Daftar penawaran kelas mata kuliah untuk satu semester dari satu fakultas beserta dosen pengampu, jumlah SKS, kelas paralel, estimasi peserta (dari pre-registration akhir semester sebelumnya atau input manual untuk kelas baru/susulan), kebutuhan jenis ruangan, **Pola Sesi**, status `perlu_dijadwalkan`, dan beban mengajar dosen. Melalui siklus **Draft Teaching Load** → **Diajukan** → **Terverifikasi**."
+  },
+  {
+    "id": "F052",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Batas maksimum total beban SKS seorang dosen dalam satu semester yang mengikuti nilai default kategori `Ket. Dosen` (`Indeks`, `Tetap non-indeks`, atau `Staf`), atau nilai khusus yang ditetapkan **Operator Akademik** bagi dosen dengan jabatan struktural maupun tugas tertentu."
+  },
+  {
+    "id": "F053",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Sekelompok baris **Teaching Load** (umumnya lintas 2–4 prodi) yang diajarkan bersama oleh dosen yang sama pada ruang dan **Slot Waktu** yang sama, meskipun kode atau nama mata kuliahnya berbeda."
+  },
+  {
+    "id": "F054",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Kombinasi jumlah pertemuan per minggu dan durasi per pertemuan yang dipilih untuk satu kelas pada **Teaching Load** sesuai buku panduan akademik (misalnya 3 SKS dapat berupa 1×2 jam atau 2×1,5 jam)."
+  },
+  {
+    "id": "F055",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Blok waktu resmi yang didefinisikan pada data master untuk satu sesi perkuliahan, mencakup jeda persiapan dan absensi 10 menit di awal jam kelas (misalnya blok 1,5 jam / 90 menit: `07.00–07.10` persiapan dan absensi, lalu `07.10–08.30` sesi pembelajaran)."
+  },
+  {
+    "id": "F056",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Catatan opsional waktu dan ruangan yang diharapkan seorang dosen untuk perhitungan penalti soft constraint; jika kosong tidak menimbulkan penalti."
+  },
+  {
+    "id": "F057",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Tanda pada satu kelas yang sudah dijadwalkan agar alokasi ruang dan waktunya tidak diubah saat Genetic Algorithm dijalankan ulang."
+  },
+  {
+    "id": "F058",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Pemeriksaan deterministik terhadap kelengkapan dan kelayakan kasar data **Teaching Load**, ruangan, **Slot Waktu**, serta beban dosen sebelum Genetic Algorithm dijalankan."
+  },
+  {
+    "id": "F059",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Jadwal",
+    "kutipan": "Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) dengan penalti soft constraint di bawah atau sama dengan ambang peringatan (`S(s) ≤ ambang_warning`); layak langsung dipublikasikan."
+  },
+  {
+    "id": "F060",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Jadwal",
+    "kutipan": "Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) tetapi memiliki penalti soft constraint di atas ambang peringatan (`S(s) > ambang_warning`); tetap layak dipublikasikan setelah ditinjau **Operator Akademik**."
+  },
+  {
+    "id": "F061",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Jadwal",
+    "kutipan": "Status awal **Teaching Load** yang masih disusun oleh **Pengelola Fakultas** sebelum diajukan untuk diverifikasi **Operator Akademik**."
+  },
+  {
+    "id": "F062",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Jadwal",
+    "kutipan": "Status penyimpanan jadwal yang belum dipublikasikan (termasuk hasil **Not Feasible**) agar dapat diperbaiki manual atau dijadwalkan ulang sebelum memenuhi `H(s) = 0`."
+  },
+  {
+    "id": "F063",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Jadwal",
+    "kutipan": "Status jadwal yang masih melanggar satu atau lebih hard constraint (`H(s) > 0`); disimpan sebagai **Draft Jadwal** agar dapat diperbaiki manual atau dijadwalkan ulang dengan **Penguncian Kelas (Lock)**, dan tidak boleh dipublikasikan sebelum `H(s) = 0`."
+  },
+  {
+    "id": "F064",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Autentikasi & Manajemen Pengguna",
+    "kutipan": "1. Sebagai seorang **Admin**, **Operator Akademik**, atau **Pengelola Fakultas**, saya ingin masuk ke sistem menggunakan kredensial yang valid, sehingga saya dapat mengakses dashboard dan fitur sesuai peran saya."
+  },
+  {
+    "id": "F065",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Autentikasi & Manajemen Pengguna",
+    "kutipan": "2. Sebagai seorang **Admin**, saya ingin membuat, melihat, mengubah, dan menonaktifkan akun pengguna untuk seluruh peran, sehingga hanya pihak berwenang yang dapat menggunakan sistem."
+  },
+  {
+    "id": "F066",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Autentikasi & Manajemen Pengguna",
+    "kutipan": "3. Sebagai seorang pengguna sistem, saya ingin keluar dari sesi dengan aman dan ditolak saat mencoba mengakses halaman peran lain, sehingga data penjadwalan tetap terlindungi."
+  },
+  {
+    "id": "F067",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Pengelolaan Data Master",
+    "kutipan": "4. Sebagai seorang **Operator Akademik**, saya ingin mengelola data fakultas, program studi, semester (termasuk `0–9+` atau kosong), kurikulum, dan mata kuliah, sehingga seluruh struktur akademik Universitas Klabat terwakili secara akurat."
+  },
+  {
+    "id": "F068",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Pengelolaan Data Master",
+    "kutipan": "5. Sebagai seorang **Operator Akademik**, saya ingin mengelola data dosen beserta kategori `Ket. Dosen` baku (`Indeks`, `Tetap non-indeks`, `Staf`), batas beban mengajar default per kategori, serta *override* batas beban mengajar opsional per individu dosen beserta catatannya, sehingga aturan beban mengajar sesuai kebijakan kampus."
+  },
+  {
+    "id": "F069",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Pengelolaan Data Master",
+    "kutipan": "6. Sebagai seorang **Operator Akademik**, saya ingin menambahkan dan mengelola **Preferensi Dosen** (waktu dan ruangan yang diharapkan) secara opsional, sehingga sistem dapat memperhitungkannya sebagai soft constraint tanpa menimbulkan penalti jika dikosongkan."
+  },
+  {
+    "id": "F070",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Pengelolaan Data Master",
+    "kutipan": "7. Sebagai seorang **Operator Akademik**, saya ingin mengelola data ruangan, jenis ruangan, kapasitas, dan blokir ketersediaan ruangan pada **Slot Waktu** tertentu, sehingga algoritma tidak menempatkan kelas pada ruangan yang tidak sesuai atau tidak tersedia."
+  },
+  {
+    "id": "F071",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Pengelolaan Data Master",
+    "kutipan": "8. Sebagai seorang **Operator Akademik**, saya ingin mengelola tabel master **Slot Waktu** resmi Universitas Klabat (termasuk jeda persiapan dan absensi 10 menit di awal jam kelas), sehingga alokasi waktu mengikuti jadwal resmi kampus untuk seluruh durasi **Pola Sesi** (1; 1,5; 2; dan 2,5 jam)."
+  },
+  {
+    "id": "F072",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "9. Sebagai seorang **Pengelola Fakultas**, saya ingin menyusun **Teaching Load** fakultas saya secara interaktif langsung di web dengan memilih kurikulum sehingga program studi terisi otomatis, sehingga tidak terjadi kesalahan penulisan kode prodi."
+  },
+  {
+    "id": "F073",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "10. Sebagai seorang **Pengelola Fakultas**, saya ingin menentukan kelas paralel, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, dan **Pola Sesi** (1–6 SKS sesuai buku panduan akademik) pada setiap baris **Teaching Load**, sehingga setiap kelas memiliki data lengkap untuk dijadwalkan."
+  },
+  {
+    "id": "F074",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "11. Sebagai seorang **Pengelola Fakultas**, saya ingin menandai kelas non-reguler (seperti Skripsi, MBKM, Magang, dan Independent Study) dengan flag `perlu_dijadwalkan = Tidak`, sehingga beban mengajar dosennya tetap dihitung tetapi kelas tersebut tidak dimasukkan ke dalam kromosom GA."
+  },
+  {
+    "id": "F075",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "12. Sebagai seorang **Pengelola Fakultas**, saya ingin membentuk **Grup Tandem** secara eksplisit lintas 2–4 program studi (termasuk mata kuliah dengan kode atau nama berbeda), sehingga kelas gabungan selalu dijadwalkan pada ruangan dan **Slot Waktu** yang sama."
+  },
+  {
+    "id": "F076",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "13. Sebagai seorang **Pengelola Fakultas**, saya ingin menambahkan dosen *placeholder* sementara pada sebuah kelas dan menggantinya dengan dosen definitif tanpa menghapus data kelas, sehingga penyusunan **Teaching Load** tidak terhambat ketika nama dosen belum final."
+  },
+  {
+    "id": "F077",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "14. Sebagai seorang **Pengelola Fakultas**, saya ingin melihat perhitungan `Ttl. Load` dosen secara real-time beserta peringatan jika beban mengajar melebihi `max_load` kategorinya (H11), sehingga ketidaksesuaian beban terdeteksi sejak awal."
+  },
+  {
+    "id": "F078",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "15. Sebagai seorang **Pengelola Fakultas**, saya ingin mengajukan **Teaching Load** fakultas yang telah selesai disusun (`Draft` → `Diajukan`), sehingga **Operator Akademik** dapat memverifikasinya."
+  },
+  {
+    "id": "F079",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
+    "kutipan": "16. Sebagai seorang **Operator Akademik**, saya ingin memeriksa kelengkapan **Teaching Load** yang diajukan dan mengubah statusnya menjadi `Terverifikasi`, sehingga hanya data yang siap yang masuk ke tahap penjadwalan."
+  },
+  {
+    "id": "F080",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Konfigurasi Constraint & Validasi Pra-Jadwal",
+    "kutipan": "17. Sebagai seorang **Operator Akademik**, saya ingin mengatur bobot soft constraint (S1–S5), ambang peringatan (`ambang_warning`, default `0,30`), bobot penalti hard constraint (`W_H`, default `10`), serta parameter GA (ukuran populasi, crossover, mutasi, batas generasi, seed), sehingga saya dapat menyesuaikan perilaku penjadwalan dengan kebutuhan semester."
+  },
+  {
+    "id": "F081",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Konfigurasi Constraint & Validasi Pra-Jadwal",
+    "kutipan": "18. Sebagai seorang **Operator Akademik**, saya ingin menjalankan **Validasi Pra-Jadwal** secara manual (maupun otomatis saat menekan tombol buat jadwal) untuk memeriksa kelengkapan atribut wajib, kecukupan kasar kapasitas ruangan, batas beban mengajar dosen (H11), dan total jam mengajar dosen terhadap **Slot Waktu** tersedia, sehingga ketidaklayakan data terdeteksi sebelum GA dijalankan."
+  },
+  {
+    "id": "F082",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Konfigurasi Constraint & Validasi Pra-Jadwal",
+    "kutipan": "19. Sebagai seorang **Operator Akademik**, saya ingin sistem menahan eksekusi GA jika ditemukan *blocker* kritis pada **Validasi Pra-Jadwal**, namun tetap mengizinkan *override* khusus untuk pelanggaran H11 dengan pencatatan log, sehingga keputusan akademik tetap terkendali."
+  },
+  {
+    "id": "F083",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Eksekusi Genetic Algorithm Asinkron & Evaluasi Status",
+    "kutipan": "20. Sebagai seorang **Operator Akademik**, saya ingin menjalankan pembuatan jadwal otomatis berbasis GA untuk seluruh fakultas dalam satu proses latar belakang tanpa terputus batas waktu HTTP, sehingga bentrok dosen lintas fakultas dapat terdeteksi dan dicegah."
+  },
+  {
+    "id": "F084",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Eksekusi Genetic Algorithm Asinkron & Evaluasi Status",
+    "kutipan": "21. Sebagai seorang **Operator Akademik**, saya ingin memantau progres eksekusi GA secara langsung (status job, generasi saat ini, fitness terbaik, dan jumlah pelanggaran hard constraint), sehingga saya mengetahui perkembangan komputasi tanpa harus menyegarkan halaman."
+  },
+  {
+    "id": "F085",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Eksekusi Genetic Algorithm Asinkron & Evaluasi Status",
+    "kutipan": "22. Sebagai seorang **Operator Akademik**, saya ingin sistem mengklasifikasikan hasil terbaik (*best-so-far*) ke dalam status **`Feasible`** (`H(s) = 0` dan `S(s) ≤ ambang_warning`), **`Feasible with Warnings`** (`H(s) = 0` dan `S(s) > ambang_warning`), atau **`Not Feasible`** (`H(s) > 0`), sehingga kelayakan publikasi jelas dan terukur."
+  },
+  {
+    "id": "F086",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Eksekusi Genetic Algorithm Asinkron & Evaluasi Status",
+    "kutipan": "23. Sebagai seorang **Operator Akademik**, saya ingin hasil berstatus **`Not Feasible`** tetap disimpan sebagai Draft beserta daftar konflik per hard constraint, sehingga saya dapat memperbaikinya tanpa membuang hasil komputasi."
+  },
+  {
+    "id": "F087",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyesuaian Manual, Penguncian Kelas (Lock), Publikasi & Ekspor",
+    "kutipan": "24. Sebagai seorang **Operator Akademik**, saya ingin mengedit alokasi ruangan atau **Slot Waktu** suatu kelas secara manual dengan pemeriksaan konflik real-time, sehingga saya dapat menyelesaikan sisa konflik atau perubahan pasca-terbit dengan cepat."
+  },
+  {
+    "id": "F088",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyesuaian Manual, Penguncian Kelas (Lock), Publikasi & Ekspor",
+    "kutipan": "25. Sebagai seorang **Operator Akademik**, saya ingin memberi tanda **Penguncian Kelas (Lock)** pada kelas yang alokasinya sudah tepat dan menjalankan ulang GA hanya untuk kelas yang tidak dikunci, sehingga jadwal yang sudah stabil tidak berubah."
+  },
+  {
+    "id": "F089",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyesuaian Manual, Penguncian Kelas (Lock), Publikasi & Ekspor",
+    "kutipan": "26. Sebagai seorang **Operator Akademik**, saya ingin mempublikasikan jadwal hanya jika statusnya `Feasible` atau `Feasible with Warnings` (`H(s) = 0`), sehingga jadwal yang mengandung bentrok dosen atau ruangan tidak pernah terpublikasi."
+  },
+  {
+    "id": "F090",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyesuaian Manual, Penguncian Kelas (Lock), Publikasi & Ekspor",
+    "kutipan": "27. Sebagai seorang **Operator Akademik**, saya ingin melihat dan memfilter jadwal berdasarkan fakultas, program studi, dosen, mata kuliah, ruangan, dan **Slot Waktu**, sehingga peninjauan dan pencarian kelas menjadi mudah."
+  },
+  {
+    "id": "F091",
+    "file": "SPEC.md",
+    "lokasi": "User Stories - Penyesuaian Manual, Penguncian Kelas (Lock), Publikasi & Ekspor",
+    "kutipan": "28. Sebagai seorang **Operator Akademik**, saya ingin mengekspor jadwal yang sudah valid (`H(s) = 0`) ke format **Excel berformat SIU** (mengisi kolom `Room`, `Day`, `Start`, `End` sesuai struktur **Teaching Load**) dan **PDF**, sehingga jadwal siap dimasukkan ke SIU dan dibagikan ke pemangku kepentingan."
+  },
+  {
+    "id": "F092",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Arsitektur & Teknologi",
+    "kutipan": "**Arsitektur MVC berbasis PHP** dengan Front Controller, Router, Base Controller/Model menggunakan PDO *prepared statements*, serta perlindungan CSRF token, escaping XSS, `password_hash`, *session hardening*, dan RBAC untuk 3 peran (**Admin**, **Pengelola Fakultas**, **Operator Akademik**)."
+  },
+  {
+    "id": "F093",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Arsitektur & Teknologi",
+    "kutipan": "**Antarmuka pengguna** menggunakan HTML5, Tailwind CSS v4 (build CLI statis), dan Vanilla JavaScript (ES2025, Fetch API). Bootstrap 5 dan jQuery 3.0.0 tidak digunakan untuk menghindari konflik CSS dan kerentanan XSS."
+  },
+  {
+    "id": "F094",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Arsitektur & Teknologi",
+    "kutipan": "**Database MySQL** menyimpan data master (fakultas, prodi, semester, kurikulum, mata kuliah, dosen beserta `Ket. Dosen`, `max_load_override`, `catatan_load`, placeholder, **Preferensi Dosen**, ruangan, jenis ruangan, blokir ketersediaan ruangan, **Slot Waktu**), **Teaching Load** (`tandem_group_id`, `perlu_dijadwalkan`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, **Pola Sesi**), konfigurasi constraint & parameter GA, `ga_jobs`, serta jadwal hasil GA (`is_locked` dan status Draft/Publik)."
+  },
+  {
+    "id": "F095",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Eksekusi GA Asinkron",
+    "kutipan": "Komunikasi antara web request dan worker dilakukan melalui tabel `ga_jobs` (menyimpan status, seed, parameter, generasi saat ini, fitness terbaik, jumlah pelanggaran hard constraint, pesan error, dan hasil)."
+  },
+  {
+    "id": "F096",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Eksekusi GA Asinkron",
+    "kutipan": "Browser memantau progres melalui endpoint polling AJAX (Fetch API)."
+  },
+  {
+    "id": "F097",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Validasi Pra-Jadwal",
+    "kutipan": "Gate publikasi dan ekspor resmi (`Excel SIU` dan `PDF`) hanya diizinkan pada status `Feasible` atau `Feasible with Warnings` (`H(s) = 0`)."
+  },
+  {
+    "id": "F098",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "Satu kromosom mewakili jadwal lengkap seluruh fakultas dalam satu run (agar bentrok dosen lintas fakultas terdeteksi). Satu kelas reguler (`perlu_dijadwalkan = Ya`) atau satu **Grup Tandem** (`tandem_group_id`) adalah satu gen yang berisi referensi kelas tetap, ruangan, dan **Slot Waktu**. Gen berstatus **Lock** dibekukan pada inisialisasi, crossover, mutasi, dan repair. Untuk kelas dengan lebih dari satu pertemuan per minggu, seluruh sesinya diwariskan sebagai satu kesatuan gen."
+  },
+  {
+    "id": "F099",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "Evaluator constraint menggunakan indeks in-memory tanpa query database di dalam loop evolusi."
+  },
+  {
+    "id": "F100",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Ekspor & Pelaporan",
+    "kutipan": "Ekspor **Excel berformat SIU** (menggunakan PhpSpreadsheet) mengisi kolom `Room`, `Day`, `Start`, `End` sesuai struktur **Teaching Load**."
+  },
+  {
+    "id": "F101",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Ekspor & Pelaporan",
+    "kutipan": "Ekspor **PDF** (menggunakan Dompdf) menyajikan laporan jadwal terstruktur untuk jadwal yang valid (`H(s) = 0`)."
+  },
+  {
+    "id": "F102",
+    "file": "project_brief.md",
+    "lokasi": "Aturan input Teaching Load interaktif di web",
+    "kutipan": "Berdasarkan analisis [FILKOM_Teaching_Load.xlsx](./FILKOM_Teaching_Load.xlsx) (225 baris, prodi `IF` 89, `SI` 89, `DKV` 47; 33 dosen termasuk lintas fakultas FEB & FATEK)"
+  },
+  {
+    "id": "F103",
+    "file": "project_brief.md",
+    "lokasi": "Aturan input Teaching Load interaktif di web",
+    "kutipan": "default `max_load` yang dikonfigurasi **Operator Akademik** (di data FILKOM: maks `Tetap non-indeks` 17, `Indeks` 16, `Staf` 6). Selain default kategori, **Operator Akademik** dapat mengisi override opsional per individu dosen (`max_load_override` + `catatan_load`, mis. Kaprodi, Dekan, atau tugas riset), sehingga batas efektif yang dipakai sistem adalah `COALESCE(max_load_override, max_load_default)`."
+  },
+  {
+    "id": "F104",
+    "file": "project_brief.md",
+    "lokasi": "Aturan input Teaching Load interaktif di web",
+    "kutipan": "mata kuliah yang tidak memakai ruang kelas reguler (di data FILKOM: `Skripsi = Yes` seperti `Research Project I/II` dengan Load `1,5`, serta 12 baris MBKM/Magang/Independent Study dengan `SKS = 8` atau `4`) otomatis bertanda `perlu_dijadwalkan = Tidak` sehingga tetap dihitung pada beban dosen tetapi **tidak** masuk kromosom GA."
+  },
+  {
+    "id": "F105",
+    "file": "project_brief.md",
+    "lokasi": "Aturan input Teaching Load interaktif di web",
+    "kutipan": "data ruangan pada sheet `RUANGAN` lama di `FILKOM_Teaching_Load.xlsx` digunakan sementara sebagai seeder awal selama pengembangan dan pengujian awal (P1–P5) dengan penamaan diselaraskan ke label `Charge Lab` (`No`, `General Comp.`, `Keyboarding`, `DKV Comp.`, `BYOD Computer Lab`)."
+  },
+  {
+    "id": "F106",
+    "file": "project_brief.md",
+    "lokasi": "Pola Sesi dan Slot Waktu Universitas Klabat",
+    "kutipan": "| 1 | 1 | 1 jam | | 2 | 1 | 2 jam | | 2 | 2 | 1 jam | | 3 | 1 | 2 jam *(terkonfirmasi sesuai buku panduan akademik)* | | 3 | 2 | 1,5 jam | | 4 | 2 | 2 jam | | 5 | 2 | 2,5 jam | | 6 | 3 | 2 jam |"
+  },
+  {
+    "id": "F107",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "Mendukung kombinasi 1–6 SKS (1×1 jam, 1×2 jam, 2×1 jam, 3 SKS 1×2 jam, 3 SKS 2×1,5 jam, 4 SKS 2×2 jam, 5 SKS 2×2,5 jam, 6 SKS 3×2 jam)."
+  },
+  {
+    "id": "F108",
+    "file": "project_brief.md",
+    "lokasi": "Fungsi penalti dan fitness",
+    "kutipan": "f(s) = W_H \\cdot H(s) + S(s) \\text{Fitness}(s) = \\frac{1}{1 + f(s)}"
+  },
+  {
+    "id": "F109",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "`f(s) = W_H * H(s) + S(s)` dengan `W_H = 10` (seragam)."
+  },
+  {
+    "id": "F110",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "`Fitness(s) = 1 / (1 + f(s))`."
+  },
+  {
+    "id": "F111",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "`S(s)` adalah penalti soft constraint terbobot yang dinormalisasi ke rentang `0–1`."
+  },
+  {
+    "id": "F112",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "**Hard constraint (H1–H11):** Kesesuaian kurikulum (H1), kesesuaian periode semester aktif (H2), kesatuan mata kuliah tandem (H3), tidak ada bentrok dosen termasuk lintas fakultas (H4), tidak ada bentrok ruangan (H5), kapasitas ruangan ≥ `estimasi_peserta` (H6), ketersediaan ruangan (H7), kesesuaian jenis ruangan (H8), durasi sesuai **Pola Sesi** (H9), validitas **Slot Waktu** (H10), dan batas total load dosen sesuai `Ket. Dosen` (H11, dicek pada input **Teaching Load** & **Validasi Pra-Jadwal**, tetap tercatat jika di-*override*)."
+  },
+  {
+    "id": "F113",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "**Soft constraint (S1–S5, bobot awal):** Preferensi waktu dosen (`0,20`), preferensi ruangan dosen (`0,25`), kepadatan jadwal dosen (`0,20`), distribusi jadwal dosen (`0,15`), dan distribusi mata kuliah (`0,20`). Preferensi dosen bersifat opsional (kosong = penalti 0)."
+  },
+  {
+    "id": "F114",
+    "file": "SPEC.md",
+    "lokasi": "Implementation Decisions - Model Genetic Algorithm",
+    "kutipan": "**Operator & parameter awal:** Populasi acak menghormati **Lock** (uji 15, 30, 60), Tournament Selection (`k = 2`), Uniform Crossover (`0,8`), Mutasi per gen (`0,05`, tidak mengenai **Lock**), Repair (maks 10 iterasi, tidak mengubah **Lock** & H11), Elitism + *best-so-far*, Terminasi (`Fitness = 1`, stagnasi 10 generasi, atau batas generasi awal 100)."
+  },
+  {
+    "id": "F115",
+    "file": "project_brief.md",
+    "lokasi": "Lingkungan pengembangan",
+    "kutipan": "| Desain | Figma | 126.11.7 | | Backend | PHP | 8.5.11 | | Frontend | HTML, CSS, JavaScript | HTML5, CSS3, ES2025 (Vanilla JS + Fetch API) | | Framework CSS | Tailwind CSS (Tailwind CLI) | v4 (versi terbaru yang paling stabil; Node.js versi terbaru yang paling stabil) | | Library backend | PhpSpreadsheet, Dompdf | Versi terbaru yang paling stabil | | Database | MySQL | Versi terbaru yang paling stabil | | Web server | Apache HTTP Server | 2.4.70 | | Server lokal | XAMPP | 8.5.12 | | Server produksi | VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB) | Dukungan PHP CLI worker diverifikasi saat setup VPS |"
+  },
+  {
+    "id": "F116",
+    "file": "project_brief.md",
+    "lokasi": "Lingkungan pengembangan",
+    "kutipan": "Perangkat keras pengembangan: Acer Aspire A315-23, AMD Ryzen 3 3250U (2,60 GHz), RAM 8 GB, AMD Radeon Vega 3."
+  },
+  {
+    "id": "F117",
+    "file": "project_brief.md",
+    "lokasi": "Risiko & item terbuka yang perlu dipantau",
+    "kutipan": "1. **Daftar ruangan terbaru Unklab belum diterima (non-blocking untuk P1–P5).** Diputuskan menggunakan sheet `RUANGAN` pada `FILKOM_Teaching_Load.xlsx` yang ada sekarang sebagai seeder awal dengan penamaan diselaraskan; pembaruan nama/kapasitas terbaru dapat dilakukan kapan saja di data master."
+  },
+  {
+    "id": "F118",
+    "file": "project_brief.md",
+    "lokasi": "Risiko & item terbuka yang perlu dipantau",
+    "kutipan": "2. **Dataset pengujian skala seluruh fakultas (D3).** Diputuskan menggunakan **dataset D3 sintetis** berbasis daftar resmi jumlah dan nama fakultas/prodi Unklab (pola diturunkan dari data FILKOM) untuk kalibrasi dan benchmark 90-run, dengan pengungkapan transparan pada laporan skripsi."
+  },
+  {
+    "id": "F119",
+    "file": "project_brief.md",
+    "lokasi": "Risiko & item terbuka yang perlu dipantau",
+    "kutipan": "3. **Batas default `max_load` & metadata proyek (diperbarui 23 Desember 2026).** Dosen pembimbing adalah Semmy Willem Taju dan Stenly Richard Pungus; tenggat proyek 23 April 2027 (4 bulan dari 23 Desember 2026); default awal `Ket. Dosen` memakai angka sementara FILKOM (`Tetap non-indeks` 17, `Indeks` 16, `Staf` 6) dan dapat diubah atau di-*override* per dosen oleh **Operator Akademik**. Dukungan PHP CLI worker pada VPS IDCloudHost masih perlu diverifikasi saat setup VPS."
+  },
+  {
+    "id": "F120",
+    "file": "project_brief.md",
+    "lokasi": "Risiko & item terbuka yang perlu dipantau",
+    "kutipan": "4. **Risiko pertanyaan sidang terkait perbandingan manual.** Karena baseline jadwal manual tidak diwajibkan, pastikan rumusan masalah, tujuan, dan kesimpulan tidak menjanjikan klaim *\"lebih optimal/efisien daripada proses manual\"* secara kuantitatif."
+  },
+  {
+    "id": "F121",
+    "file": "project_brief.md",
+    "lokasi": "Ringkasan proyek",
+    "kutipan": "Tahap fondasi repo & desain (revisi 23 Desember 2026). Repo Git (`https://github.com/onlyeciy/jadstar.git`), XAMPP, Composer (PhpSpreadsheet, Dompdf), dan Tailwind v4 CLI sudah disiapkan; contoh Teaching Load FILKOM ([FILKOM_Teaching_Load.xlsx](./skripsi/FILKOM_Teaching_Load.xlsx)) sudah dianalisis."
+  },
+  {
+    "id": "F122",
+    "file": "project_brief.md",
+    "lokasi": "Solusi dan arsitektur",
+    "kutipan": "**Bootstrap 5** dan **jQuery 3.0.0** dihapus sepenuhnya dari rancangan untuk menghindari konflik framework CSS serta celah XSS terdokumentasi pada jQuery < 3.5.0 (CVE-2020-11022 dan CVE-2020-11023)."
+  },
+  {
+    "id": "F123",
+    "file": "project_brief.md",
+    "lokasi": "Solusi dan arsitektur",
+    "kutipan": "Apache (XAMPP lokal, VPS produksi) | Menerima request, routing, HTTPS dengan domain dan SSL"
+  },
+  {
+    "id": "F124",
+    "file": "adr/0001-excel-bridge-instead-of-siu-integration.md",
+    "lokasi": "Keputusan",
+    "kutipan": "Kami memutuskan membangun **pengisian Teaching Load secara interaktif langsung di web** dan menyediakan **ekspor Excel berformat SIU** (mengisi kolom `Room`, `Day`, `Start`, `End` sesuai struktur Teaching Load) sebagai jembatan semi-otomatis — **tanpa fitur impor Excel** — sekaligus merevisi klaim penghematan waktu agar hanya mencakup tahap penyusunan jadwal."
+  },
+  {
+    "id": "F125",
+    "file": "adr/0001-excel-bridge-instead-of-siu-integration.md",
+    "lokasi": "Considered Options",
+    "kutipan": "**Integrasi langsung ke SIU**: ditolak karena tidak ada akses API/basis data SIU dan berada di luar kendali tim penelitian."
+  },
+  {
+    "id": "F126",
+    "file": "adr/0001-excel-bridge-instead-of-siu-integration.md",
+    "lokasi": "Considered Options",
+    "kutipan": "**Impor Excel Teaching Load + ekspor Excel**: awalnya dipertimbangkan karena permintaan narasumber, lalu **ditolak** setelah memeriksa file asli `FILKOM_Teaching_Load.xlsx` (data tidak seragam, formula rapuh, tandem hanya ditandai urutan baris, tidak ada kolom `estimasi_peserta` dan `Pola Sesi`)."
+  },
+  {
+    "id": "F127",
+    "file": "adr/0002-async-cli-worker-for-ga-execution.md",
+    "lokasi": "Keputusan",
+    "kutipan": "Eksekusi Genetic Algorithm untuk skala seluruh fakultas (D3) berisiko melampaui `max_execution_time` default PHP (30 detik) jika dijalankan dalam satu HTTP request. Kami memutuskan menjalankan GA secara asinkron menggunakan proses **PHP CLI worker** yang membaca/menulis status job pada tabel MySQL, sementara browser memantau progres melalui endpoint polling AJAX."
+  },
+  {
+    "id": "F128",
+    "file": "adr/0002-async-cli-worker-for-ga-execution.md",
+    "lokasi": "Consequences",
+    "kutipan": "Dibutuhkan tabel `ga_jobs` (status, seed, parameter, generasi saat ini, fitness terbaik, pesan error, hasil) dan skrip worker CLI."
+  },
+  {
+    "id": "F129",
+    "file": "adr/0002-async-cli-worker-for-ga-execution.md",
+    "lokasi": "Consequences",
+    "kutipan": "Hosting VPS harus mengizinkan eksekusi proses PHP CLI dari server."
+  },
+  {
+    "id": "F130",
+    "file": "adr/0003-preflight-check-and-draft-not-feasible.md",
+    "lokasi": "Keputusan",
+    "kutipan": "Kami memutuskan menambahkan **validasi pra-jadwal (*pre-flight check*)** untuk mendeteksi ketidaklayakan data sejak awal, serta tetap menyimpan hasil terbaik (*best-so-far*) berstatus `Not Feasible` sebagai **Draft** yang dapat diperbaiki manual oleh **Operator Akademik** — sambil tetap memblokir publikasinya sampai `H(s) = 0`."
+  },
+  {
+    "id": "F131",
+    "file": "adr/0003-preflight-check-and-draft-not-feasible.md",
+    "lokasi": "Consequences",
+    "kutipan": "Publikasi dan ekspor jadwal resmi hanya diizinkan pada status `Feasible` atau `Feasible with Warnings` (`H(s) = 0`)."
+  },
+  {
+    "id": "F132",
+    "file": "adr/0003-preflight-check-and-draft-not-feasible.md",
+    "lokasi": "Consequences",
+    "kutipan": "Status `Not Feasible` wajib menampilkan daftar konflik per hard constraint agar mudah ditindaklanjuti melalui edit manual tervalidasi atau **Penguncian Kelas (Lock)** + jalankan ulang."
+  },
+  {
+    "id": "F133",
+    "file": "SPEC.md",
+    "lokasi": "Human Review",
+    "kutipan": "**Rumus normalisasi soft constraint `S1–S5 ∈ [0,1]`:** Menggunakan rumus awal yang disepakati (dapat disesuaikan saat kalibrasi P1/uji data jika kurang sesuai)."
+  },
+  {
+    "id": "F134",
+    "file": "project_brief.md",
+    "lokasi": "Alur pembuatan jadwal",
+    "kutipan": "**`Feasible`**: `H(s) = 0` dan `S(s) ≤ ambang_warning` (default `0,30`, dapat dikonfigurasi)."
+  },
+  {
+    "id": "F135",
+    "file": "project_brief.md",
+    "lokasi": "Hard constraint (H1–H11)",
+    "kutipan": "| H11 | Batas total load dosen | Total load dosen tidak melebihi **Batas Beban Mengajar** efektif dosen (default kategori `Ket. Dosen`: `Indeks`, `Tetap non-indeks`, `Staf`, atau override khusus per individu dosen beserta catatan jabatan/tugas); **dicek saat input Teaching Load & Validasi Pra-Jadwal** (bukan lewat mutasi GA), tetap tercatat sebagai pelanggaran jika di-*override* **Operator Akademik** |"
+  },
+  {
+    "id": "F136",
+    "file": "SPEC.md",
+    "lokasi": "Testing Decisions",
+    "kutipan": "Belum ada test suite otomatis di repositori karena proyek masih berada pada tahap rancangan (sebelum P1/P2). Pengujian awal direncanakan dimulai dari skrip CLI *smoke test* GA pada fase P4."
+  },
+  {
+    "lokasi": "Ringkasan proyek",
+    "id": "F137",
+    "kutipan": "| Dosen pembimbing | Semmy Willem Taju dan Stenly Richard Pungus |",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Ringkasan proyek",
+    "id": "F138",
+    "kutipan": "| Jadwal & tenggat | Tenggat 4 bulan dari 23 Desember 2026 (23 April 2027) |",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Asumsi, prioritas, performa, dan keandalan",
+    "id": "F139",
+    "kutipan": "**Asumsi eksplisit:** Data `pre-registration` selalu tersedia untuk mengisi `estimasi_peserta`.",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Asumsi, prioritas, performa, dan keandalan",
+    "id": "F140",
+    "kutipan": "**Prioritas kebutuhan:** Menggunakan skema `Tinggi / Sedang / Rendah`. Karena seluruh kebutuhan produk `PR-001` sampai `PR-028` termasuk fungsi utama sistem, seluruhnya berprioritas **`Tinggi`**.",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Soft constraint (S1–S5)",
+    "id": "F141",
+    "kutipan": "`S(s) = 0,20 * S1(s) + 0,25 * S2(s) + 0,20 * S3(s) + 0,15 * S4(s) + 0,20 * S5(s)`, sehingga `S(s) ∈ [0,1]`. - Aturan umum: jika penyebut bernilai `0` (misalnya tidak ada preferensi yang diisi), nilai `Si(s) = 0`. - `S1(s)`: jumlah kelas yang tidak sesuai preferensi waktu dibagi total kelas dari dosen yang mengisi preferensi waktu. - `S2(s)`: jumlah kelas yang tidak sesuai preferensi ruangan dibagi total kelas dari dosen yang mengisi preferensi ruangan. - `S3(s)`: jumlah slot kosong di antara kelas pada hari yang sama (dijumlah per dosen) dibagi total pasangan jeda potensial pada hari yang sama. - `S4(s)`: jumlah `max(0, beban jam hari terpadat - rata-rata ideal)` per dosen dibagi total jam mengajar seluruh dosen. - `S5(s)`: jumlah slot waktu yang melebihi batas kelas rata-rata per slot dibagi total kelas reguler terjadwal.",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Asumsi, prioritas, performa, dan keandalan",
+    "id": "F142",
+    "kutipan": "**Target performa numerik awal:** Waktu respons HTTP biasa (tanpa eksekusi GA) `≤ 3 detik`; durasi eksekusi GA awal untuk 100 generasi pada VPS 2 vCPU/2 GB RAM: D1 `≤ 10 detik`, D2 `≤ 60 detik`, D3 `≤ 5 menit` per run (dapat disesuaikan setelah benchmark 90-run).",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Asumsi, prioritas, performa, dan keandalan",
+    "id": "F143",
+    "kutipan": "**Target keandalan/ketersediaan:** Sistem tersedia selama periode penyusunan jadwal dan pengujian (*best-effort* di VPS tunggal tanpa target SLA formal 24/7); backup database MySQL dilakukan harian secara otomatis (`mysqldump`) atau sebelum rilis/perubahan besar; pemulihan worker PHP CLI menandai job yang terhenti atau *timeout* sebagai `failed` beserta pesan error di tabel `ga_jobs` tanpa mengganggu data **Teaching Load** maupun jadwal yang sudah dipublikasikan.",
+    "file": "project_brief.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F144",
+    "kutipan": "**FR-002 (Manajemen akun):** **Admin** dapat membuat akun baru dengan role valid dan password ter-hash, melihat daftar akun, mengubah data/role, serta menonaktifkan akun; akun nonaktif ditolak saat login.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F145",
+    "kutipan": "**FR-004 (Data master akademik):** **Operator Akademik** dapat tambah/lihat/ubah/hapus data; input semester menerima `0–9+` atau kosong; kode unik divalidasi (tidak duplikat); data yang sedang dipakai **Teaching Load** tidak dapat dihapus sembarangan.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F146",
+    "kutipan": "**FR-007 (Data ruangan & blokir):** **Operator Akademik** dapat menyimpan ruangan dengan kapasitas numerik `> 0`, memilih jenis ruangan baku, serta memblokir ruangan pada **Slot Waktu** tertentu; blokir tersimpan dan terbaca oleh evaluator H7.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F147",
+    "kutipan": "**FR-009 (Teaching Load dari kurikulum):** Saat **Pengelola Fakultas** memilih kurikulum pada form **Teaching Load**, kolom program studi terisi otomatis sesuai relasi kurikulum dan hanya menampilkan mata kuliah yang sesuai.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F148",
+    "kutipan": "**FR-010 (Atribut baris Teaching Load):** Baris **Teaching Load** hanya tersimpan bila `estimasi_peserta` numerik (`≥ 0`), `kebutuhan_jenis_ruangan` valid, dan **Pola Sesi** sesuai tabel resmi (1–6 SKS).",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F149",
+    "kutipan": "**FR-013 (Dosen *placeholder*):** Kelas dapat disimpan dengan dosen *placeholder* sementara; saat diganti ke dosen definitif, seluruh atribut kelas (SKS, peserta, **Pola Sesi**, **Grup Tandem**) tetap utuh dan `Ttl. Load` terhitung ulang otomatis.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F150",
+    "kutipan": "**FR-014 (`Ttl. Load` real-time & H11):** Setiap tambah/ubah/hapus kelas pada dosen langsung memperbarui nilai `Ttl. Load` di tampilan; jika melebihi **Batas Beban Mengajar** efektif, indikator peringatan H11 langsung tampil.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F151",
+    "kutipan": "**FR-015 (Pengajuan Teaching Load):** Tombol ajukan hanya berhasil jika minimal ada 1 baris kelas dan atribut wajib lengkap; setelah status berubah ke `Diajukan`, data terkunci dari pengubahan bebas oleh **Pengelola Fakultas** (kecuali dikembalikan).",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F152",
+    "kutipan": "**FR-016 (Verifikasi Teaching Load):** **Operator Akademik** dapat melihat daftar **Teaching Load** berstatus `Diajukan`, memeriksa kelengkapan, lalu mengubah status ke `Terverifikasi`; hanya data `Terverifikasi` yang diproses oleh **Validasi Pra-Jadwal** dan GA.",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F153",
+    "kutipan": "**FR-024 (Edit manual real-time):** Saat **Operator Akademik** memindahkan ruangan atau **Slot Waktu** kelas, sistem langsung menampilkan status konflik (H3–H10) sebelum perubahan disimpan, lalu memperbarui status jadwal (**Feasible** / **Feasible with Warnings** / **Not Feasible**).",
+    "file": "SPEC.md"
+  },
+  {
+    "lokasi": "Kriteria Penerimaan Terukur Tambahan",
+    "id": "F154",
+    "kutipan": "**FR-027 (Tampilan & filter jadwal):** Jadwal dapat difilter menurut fakultas, prodi, dosen, mata kuliah, ruangan, dan **Slot Waktu** (dapat dikombinasikan); hasil yang tampil hanya baris yang cocok dengan seluruh filter aktif.",
+    "file": "SPEC.md"
+  }
+]
