@@ -219,7 +219,7 @@
     "id": "F037",
     "file": "project_brief.md",
     "lokasi": "Dalam cakupan",
-    "kutipan": "3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), `Pola Sesi`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, tetapkan dosen dengan hitung `Ttl. Load` otomatis real-time, lalu ajukan melalui siklus **Draft Teaching Load** → `Diajukan` → `Terverifikasi`)."
+    "kutipan": "3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), **Pola Sesi**, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, tetapkan dosen dengan hitung **Total Load** otomatis real-time, lalu ajukan melalui siklus **Draft Teaching Load** → **Diajukan** → **Terverifikasi**)."
   },
   {
     "id": "F038",
@@ -351,13 +351,13 @@
     "id": "F059",
     "file": "GLOSSARY.md",
     "lokasi": "Status Jadwal",
-    "kutipan": "Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) dengan penalti soft constraint di bawah atau sama dengan ambang peringatan (`S(s) ≤ ambang_warning`); layak langsung dipublikasikan."
+    "kutipan": "Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) dengan penalti soft constraint di bawah atau sama dengan **Ambang Peringatan** (`S(s) ≤ ambang_warning`); layak langsung dipublikasikan."
   },
   {
     "id": "F060",
     "file": "GLOSSARY.md",
     "lokasi": "Status Jadwal",
-    "kutipan": "Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) tetapi memiliki penalti soft constraint di atas ambang peringatan (`S(s) > ambang_warning`); tetap layak dipublikasikan setelah ditinjau **Operator Akademik**."
+    "kutipan": "Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) tetapi memiliki penalti soft constraint di atas **Ambang Peringatan** (`S(s) > ambang_warning`); tetap layak dipublikasikan setelah ditinjau **Operator Akademik**."
   },
   {
     "id": "F061",
@@ -459,7 +459,7 @@
     "id": "F077",
     "file": "SPEC.md",
     "lokasi": "User Stories - Penyusunan & Verifikasi Teaching Load",
-    "kutipan": "14. Sebagai seorang **Pengelola Fakultas**, saya ingin melihat perhitungan `Ttl. Load` dosen secara real-time beserta peringatan jika beban mengajar melebihi `max_load` kategorinya (H11), sehingga ketidaksesuaian beban terdeteksi sejak awal."
+    "kutipan": "14. Sebagai seorang **Pengelola Fakultas**, saya ingin melihat perhitungan **Total Load** dosen secara real-time beserta peringatan jika beban mengajar melebihi `max_load` kategorinya (H11), sehingga ketidaksesuaian beban terdeteksi sejak awal."
   },
   {
     "id": "F078",
@@ -477,7 +477,7 @@
     "id": "F080",
     "file": "SPEC.md",
     "lokasi": "User Stories - Konfigurasi Constraint & Validasi Pra-Jadwal",
-    "kutipan": "17. Sebagai seorang **Operator Akademik**, saya ingin mengatur bobot soft constraint (S1–S5), ambang peringatan (`ambang_warning`, default `0,30`), bobot penalti hard constraint (`W_H`, default `10`), serta parameter GA (ukuran populasi, crossover, mutasi, batas generasi, seed), sehingga saya dapat menyesuaikan perilaku penjadwalan dengan kebutuhan semester."
+    "kutipan": "17. Sebagai seorang **Operator Akademik**, saya ingin mengatur bobot soft constraint (S1–S5), **Ambang Peringatan** (`ambang_warning`, default `0,30`), bobot penalti hard constraint (`W_H`, default `10`), serta parameter GA (ukuran populasi, crossover, mutasi, batas generasi, seed), sehingga saya dapat menyesuaikan perilaku penjadwalan dengan kebutuhan semester."
   },
   {
     "id": "F081",
@@ -549,13 +549,13 @@
     "id": "F092",
     "file": "SPEC.md",
     "lokasi": "Implementation Decisions - Arsitektur & Teknologi",
-    "kutipan": "**Arsitektur MVC berbasis PHP** dengan Front Controller, Router, Base Controller/Model menggunakan PDO *prepared statements*, serta perlindungan CSRF token, escaping XSS, `password_hash`, *session hardening*, dan RBAC untuk 3 peran (**Admin**, **Pengelola Fakultas**, **Operator Akademik**)."
+    "kutipan": "**Arsitektur Modular Monolith berbasis custom PHP MVC tanpa framework eksternal (ADR-0004)** mengikuti standar [PHP_STANDART.md](./standarts/PHP_STANDART.md): PSR-4 (`App\\` => `app/`), pemisahan modul di `app/Modules/`, lapisan inti di `app/Core/`, mesin optimasi murni di `app/GA/`, *constructor dependency injection*, isolasi superglobal pada `Request`/`Session`, SQL hanya di `Repository` dengan PDO *prepared statements*, serta perlindungan CSRF token, escaping XSS, `password_hash`, *session hardening*, dan RBAC untuk 3 peran (**Admin**, **Pengelola Fakultas**, **Operator Akademik**)."
   },
   {
     "id": "F093",
     "file": "SPEC.md",
     "lokasi": "Implementation Decisions - Arsitektur & Teknologi",
-    "kutipan": "**Antarmuka pengguna** menggunakan HTML5, Tailwind CSS v4 (build CLI statis), dan Vanilla JavaScript (ES2025, Fetch API). Bootstrap 5 dan jQuery 3.0.0 tidak digunakan untuk menghindari konflik CSS dan kerentanan XSS."
+    "kutipan": "**Antarmuka pengguna (ADR-0005)** menggunakan HTML5, Tailwind CSS v4 (build CLI statis ke `public/assets/css/app.css`), dan Vanilla JavaScript (ES2025, Fetch API). Bootstrap 5 dan jQuery 3.0.0 tidak digunakan untuk menghindari konflik CSS dan kerentanan XSS (`CVE-2020-11022` dan `CVE-2020-11023`)."
   },
   {
     "id": "F094",
@@ -687,7 +687,7 @@
     "id": "F115",
     "file": "project_brief.md",
     "lokasi": "Lingkungan pengembangan",
-    "kutipan": "| Desain | Figma | 126.11.7 | | Backend | PHP | 8.5.11 | | Frontend | HTML, CSS, JavaScript | HTML5, CSS3, ES2025 (Vanilla JS + Fetch API) | | Framework CSS | Tailwind CSS (Tailwind CLI) | v4 (versi terbaru yang paling stabil; Node.js versi terbaru yang paling stabil) | | Library backend | PhpSpreadsheet, Dompdf | Versi terbaru yang paling stabil | | Database | MySQL | Versi terbaru yang paling stabil | | Web server | Apache HTTP Server | 2.4.70 | | Server lokal | XAMPP | 8.5.12 | | Server produksi | VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB) | Dukungan PHP CLI worker diverifikasi saat setup VPS |"
+    "kutipan": "| Desain | Figma | 126.11.7 | | Backend | PHP | 8.2.37 | | Frontend | HTML, CSS, JavaScript | HTML5, CSS3, ES2025 (Vanilla JS + Fetch API) | | Framework CSS | Tailwind CSS (Tailwind CLI) | v4 (versi terbaru yang paling stabil; Node.js versi terbaru yang paling stabil) | | Library backend | PhpSpreadsheet, Dompdf | Versi terbaru yang paling stabil | | Database | MySQL | Versi terbaru yang paling stabil | | Web server | Apache HTTP Server | 2.4.72 | | Server lokal | XAMPP | 8.2.37 | | Server produksi | VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB) | Dukungan PHP CLI worker diverifikasi saat setup VPS |"
   },
   {
     "id": "F116",
@@ -729,7 +729,7 @@
     "id": "F122",
     "file": "project_brief.md",
     "lokasi": "Solusi dan arsitektur",
-    "kutipan": "**Bootstrap 5** dan **jQuery 3.0.0** dihapus sepenuhnya dari rancangan untuk menghindari konflik framework CSS serta celah XSS terdokumentasi pada jQuery < 3.5.0 (CVE-2020-11022 dan CVE-2020-11023)."
+    "kutipan": "**Bootstrap 5** dan **jQuery 3.0.0** dihapus sepenuhnya dari rancangan untuk menghindari konflik framework CSS serta celah XSS terdokumentasi pada jQuery < 3.5.0 (CVE-2020-11022 dan CVE-2020-11023) ([ADR-0005](./adr/0005-tailwind-vanilla-js-no-bootstrap-jquery.md))."
   },
   {
     "id": "F123",
@@ -890,13 +890,13 @@
   {
     "lokasi": "Kriteria Penerimaan Terukur Tambahan",
     "id": "F149",
-    "kutipan": "**FR-013 (Dosen *placeholder*):** Kelas dapat disimpan dengan dosen *placeholder* sementara; saat diganti ke dosen definitif, seluruh atribut kelas (SKS, peserta, **Pola Sesi**, **Grup Tandem**) tetap utuh dan `Ttl. Load` terhitung ulang otomatis.",
+    "kutipan": "**FR-013 (Dosen Placeholder):** Kelas dapat disimpan dengan **Dosen Placeholder** sementara; saat diganti ke dosen definitif, seluruh atribut kelas (SKS, peserta, **Pola Sesi**, **Grup Tandem**) tetap utuh dan **Total Load** terhitung ulang otomatis.",
     "file": "SPEC.md"
   },
   {
     "lokasi": "Kriteria Penerimaan Terukur Tambahan",
     "id": "F150",
-    "kutipan": "**FR-014 (`Ttl. Load` real-time & H11):** Setiap tambah/ubah/hapus kelas pada dosen langsung memperbarui nilai `Ttl. Load` di tampilan; jika melebihi **Batas Beban Mengajar** efektif, indikator peringatan H11 langsung tampil.",
+    "kutipan": "**FR-014 (Total Load real-time & H11):** Setiap tambah/ubah/hapus kelas pada dosen langsung memperbarui nilai **Total Load** di tampilan; jika melebihi **Batas Beban Mengajar** efektif, indikator peringatan H11 langsung tampil.",
     "file": "SPEC.md"
   },
   {
@@ -922,5 +922,89 @@
     "id": "F154",
     "kutipan": "**FR-027 (Tampilan & filter jadwal):** Jadwal dapat difilter menurut fakultas, prodi, dosen, mata kuliah, ruangan, dan **Slot Waktu** (dapat dikombinasikan); hasil yang tampil hanya baris yang cocok dengan seluruh filter aktif.",
     "file": "SPEC.md"
+  },
+  {
+    "id": "F155",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Sistem informasi akademik resmi Universitas Klabat di luar ruang lingkup integrasi langsung JADSTAR, tempat jadwal akhir dimasukkan oleh **Operator Akademik**."
+  },
+  {
+    "id": "F156",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Berkas keluaran jadwal tervalidasi (`H(s) = 0`) yang mengikuti struktur kolom **Teaching Load** dengan pengisian `Room`, `Day`, `Start`, dan `End` sebagai jembatan semi-otomatis ke **SIU (Sistem Informasi Unklab)**."
+  },
+  {
+    "id": "F157",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Data prakiraan jumlah pendaftar mata kuliah dari akhir semester sebelumnya yang menjadi dasar pengisian estimasi peserta pada **Teaching Load**."
+  },
+  {
+    "id": "F158",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Jumlah keseluruhan beban SKS mengajar seorang dosen dalam satu semester pada **Teaching Load**, mencakup kelas reguler maupun **Kelas Non-Reguler**."
+  },
+  {
+    "id": "F159",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Penawaran mata kuliah yang tidak memerlukan alokasi ruang dan **Slot Waktu** kelas reguler (seperti Skripsi, MBKM, Magang, dan Independent Study), sehingga tetap dihitung dalam **Total Load** dosen tetapi dikecualikan dari penjadwalan otomatis."
+  },
+  {
+    "id": "F160",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Entri dosen sementara pada baris **Teaching Load** ketika pengampu definitif belum ditetapkan, sehingga penyusunan tetap dapat berlanjut dan dapat diganti tanpa menghapus data kelas."
+  },
+  {
+    "id": "F161",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Keputusan pengecualian oleh **Operator Akademik** pada tahap **Validasi Pra-Jadwal** untuk tetap menjalankan penjadwalan meskipun seorang dosen melampaui **Batas Beban Mengajar** efektifnya, dengan pencatatan alasan sebagai jejak audit."
+  },
+  {
+    "id": "F162",
+    "file": "GLOSSARY.md",
+    "lokasi": "Domain Penjadwalan",
+    "kutipan": "Batas maksimum penalti soft constraint yang memisahkan status jadwal **Feasible** dan **Feasible with Warnings** ketika seluruh hard constraint sudah terpenuhi."
+  },
+  {
+    "id": "F163",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Teaching Load",
+    "kutipan": "Status **Teaching Load** yang telah dikirim oleh **Pengelola Fakultas** untuk diperiksa kelengkapannya oleh **Operator Akademik** dan terkunci dari pengubahan bebas."
+  },
+  {
+    "id": "F164",
+    "file": "GLOSSARY.md",
+    "lokasi": "Status Teaching Load",
+    "kutipan": "Status **Teaching Load** yang telah diperiksa dan disetujui kelengkapannya oleh **Operator Akademik**, sehingga layak masuk ke **Validasi Pra-Jadwal** dan penjadwalan otomatis."
+  },
+  {
+    "id": "F165",
+    "file": "adr/0004-modular-custom-php-mvc.md",
+    "lokasi": "Decision",
+    "kutipan": "Membangun JADSTAR sebagai **Modular Monolith** menggunakan **custom PHP MVC** (tanpa framework pihak ketiga), dengan pemisahan modul domain di bawah `app/Modules/` serta lapisan inti bersama (`app/Core/`), mesin optimasi terisolasi (`app/GA/`), dan adaptor ekspor (`app/Modules/Export/`). Seluruh ketergantungan diteruskan lewat constructor (*constructor dependency injection*), superglobal diisolasi pada kelas `Request`/`Session`, dan SQL hanya ditulis di dalam `Repository`."
+  },
+  {
+    "id": "F166",
+    "file": "adr/0004-modular-custom-php-mvc.md",
+    "lokasi": "Considered Options",
+    "kutipan": "**Laravel**: menyediakan ekosistem lengkap, tetapi menambah beban belajar, overhead memori/bootstrapping pada VPS 2 GB RAM, dependensi besar, serta bertentangan dengan `docs/standarts/PHP_STANDART.md`."
+  },
+  {
+    "id": "F167",
+    "file": "adr/0005-tailwind-vanilla-js-no-bootstrap-jquery.md",
+    "lokasi": "Decision",
+    "kutipan": "Menggunakan HTML5, **Tailwind CSS v4** (build CLI statis ke `public/assets/css/app.css`), dan **Vanilla JavaScript (ES2025, Fetch API)** sebagai stack frontend standar, serta menghapus Bootstrap 5 dan jQuery 3.0.0 sepenuhnya."
+  },
+  {
+    "id": "F168",
+    "file": "adr/0005-tailwind-vanilla-js-no-bootstrap-jquery.md",
+    "lokasi": "Context",
+    "kutipan": "jQuery versi di bawah 3.5.0 memiliki kerentanan XSS yang terdokumentasi (`CVE-2020-11022` dan `CVE-2020-11023`)."
   }
 ]

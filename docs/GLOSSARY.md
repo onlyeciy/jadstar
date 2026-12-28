@@ -45,16 +45,56 @@ Tanda pada satu kelas yang sudah dijadwalkan agar alokasi ruang dan waktunya tid
 Pemeriksaan deterministik terhadap kelengkapan dan kelayakan kasar data **Teaching Load**, ruangan, **Slot Waktu**, serta beban dosen sebelum Genetic Algorithm dijalankan.
 _Avoid_: Pre-validation
 
-### Status Jadwal
+**SIU (Sistem Informasi Unklab)**:
+Sistem informasi akademik resmi Universitas Klabat di luar ruang lingkup integrasi langsung JADSTAR, tempat jadwal akhir dimasukkan oleh **Operator Akademik**.
+_Avoid_: Sistem kampus (terlalu umum)
 
-**Feasible**:
-Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) dengan penalti soft constraint di bawah atau sama dengan ambang peringatan (`S(s) ≤ ambang_warning`); layak langsung dipublikasikan.
+**Ekspor Excel Berformat SIU**:
+Berkas keluaran jadwal tervalidasi (`H(s) = 0`) yang mengikuti struktur kolom **Teaching Load** dengan pengisian `Room`, `Day`, `Start`, dan `End` sebagai jembatan semi-otomatis ke **SIU (Sistem Informasi Unklab)**.
+_Avoid_: Integrasi SIU, sinkronisasi SIU
 
-**Feasible with Warnings**:
-Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) tetapi memiliki penalti soft constraint di atas ambang peringatan (`S(s) > ambang_warning`); tetap layak dipublikasikan setelah ditinjau **Operator Akademik**.
+**Pre-registration**:
+Data prakiraan jumlah pendaftar mata kuliah dari akhir semester sebelumnya yang menjadi dasar pengisian estimasi peserta pada **Teaching Load**.
+_Avoid_: KRS awal
+
+**Total Load**:
+Jumlah keseluruhan beban SKS mengajar seorang dosen dalam satu semester pada **Teaching Load**, mencakup kelas reguler maupun **Kelas Non-Reguler**.
+_Avoid_: Ttl. Load (pada narasi formal), beban total
+
+**Kelas Non-Reguler**:
+Penawaran mata kuliah yang tidak memerlukan alokasi ruang dan **Slot Waktu** kelas reguler (seperti Skripsi, MBKM, Magang, dan Independent Study), sehingga tetap dihitung dalam **Total Load** dosen tetapi dikecualikan dari penjadwalan otomatis.
+_Avoid_: Kelas tanpa ruang, kelas bebas jadwal
+
+**Dosen Placeholder**:
+Entri dosen sementara pada baris **Teaching Load** ketika pengampu definitif belum ditetapkan, sehingga penyusunan tetap dapat berlanjut dan dapat diganti tanpa menghapus data kelas.
+_Avoid_: Dosen dummy, TBA lecturer
+
+**Override Beban Mengajar**:
+Keputusan pengecualian oleh **Operator Akademik** pada tahap **Validasi Pra-Jadwal** untuk tetap menjalankan penjadwalan meskipun seorang dosen melampaui **Batas Beban Mengajar** efektifnya, dengan pencatatan alasan sebagai jejak audit.
+_Avoid_: Bypass H11, abaikan beban
+
+**Ambang Peringatan**:
+Batas maksimum penalti soft constraint yang memisahkan status jadwal **Feasible** dan **Feasible with Warnings** ketika seluruh hard constraint sudah terpenuhi.
+_Avoid_: Warning threshold
+
+### Status Teaching Load
 
 **Draft Teaching Load**:
 Status awal **Teaching Load** yang masih disusun oleh **Pengelola Fakultas** sebelum diajukan untuk diverifikasi **Operator Akademik**.
+
+**Diajukan**:
+Status **Teaching Load** yang telah dikirim oleh **Pengelola Fakultas** untuk diperiksa kelengkapannya oleh **Operator Akademik** dan terkunci dari pengubahan bebas.
+
+**Terverifikasi**:
+Status **Teaching Load** yang telah diperiksa dan disetujui kelengkapannya oleh **Operator Akademik**, sehingga layak masuk ke **Validasi Pra-Jadwal** dan penjadwalan otomatis.
+
+### Status Jadwal
+
+**Feasible**:
+Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) dengan penalti soft constraint di bawah atau sama dengan **Ambang Peringatan** (`S(s) ≤ ambang_warning`); layak langsung dipublikasikan.
+
+**Feasible with Warnings**:
+Status jadwal yang memenuhi seluruh hard constraint (`H(s) = 0`) tetapi memiliki penalti soft constraint di atas **Ambang Peringatan** (`S(s) > ambang_warning`); tetap layak dipublikasikan setelah ditinjau **Operator Akademik**.
 
 **Draft Jadwal**:
 Status penyimpanan jadwal yang belum dipublikasikan (termasuk hasil **Not Feasible**) agar dapat diperbaiki manual atau dijadwalkan ulang sebelum memenuhi `H(s) = 0`.

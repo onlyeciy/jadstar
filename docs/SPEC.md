@@ -2,7 +2,7 @@
 
 **Sistem Penjadwalan Mata Kuliah Otomatis Menggunakan Genetic Algorithm di Universitas Klabat**
 
-> Dokumen ini disusun berdasarkan [GLOSSARY.md](./GLOSSARY.md), [project_brief.md](./project_brief.md), [jadstar_workflow.md](./jadstar_workflow.md), serta ADR-0001, ADR-0002, dan ADR-0003. Status: **Menunggu Peninjauan Manusia (Human Review)**.
+> Dokumen ini disusun berdasarkan [GLOSSARY.md](./GLOSSARY.md), [project_brief.md](./project_brief.md), [ARCHITECTURE.md](./ARCHITECTURE.md), [PHP_STANDART.md](./standarts/PHP_STANDART.md), serta ADR-0001 s.d. ADR-0005. Status: **Menunggu Peninjauan Manusia (Human Review)**.
 
 ---
 
@@ -21,9 +21,9 @@ Dalam proses manual tersebut, pengguna menghadapi sejumlah kendala berulang:
 
 ## Solution (Solusi)
 
-JADSTAR adalah aplikasi web berarsitektur MVC yang menggantikan penyusunan jadwal manual di Excel dengan dua alur utama:
+JADSTAR adalah aplikasi web **Modular Monolith** berbasis **custom PHP MVC** tanpa framework eksternal (ADR-0004) yang menggantikan penyusunan jadwal manual di Excel dengan dua alur utama:
 
-1. **Penyusunan Teaching Load interaktif di web** oleh **Pengelola Fakultas** berbasis data master kurikulum, dosen, ruangan, dan **Slot Waktu** resmi Universitas Klabat, dilengkapi perhitungan `Ttl. Load` real-time, pembentukan **Grup Tandem** eksplisit, pemisahan kelas non-reguler melalui flag `perlu_dijadwalkan`, dan dukungan dosen *placeholder*.
+1. **Penyusunan Teaching Load interaktif di web** oleh **Pengelola Fakultas** berbasis data master kurikulum, dosen, ruangan, dan **Slot Waktu** resmi Universitas Klabat, dilengkapi perhitungan **Total Load** real-time, pembentukan **Grup Tandem** eksplisit, pemisahan **Kelas Non-Reguler** melalui flag `perlu_dijadwalkan`, dan dukungan **Dosen Placeholder**.
 2. **Penjadwalan otomatis berbasis Genetic Algorithm (GA)** yang dijalankan oleh **Operator Akademik** secara asinkron di latar belakang dengan pemantauan progres langsung di browser, diawali **Validasi Pra-Jadwal**, serta didukung **edit manual tervalidasi real-time**, **Penguncian Kelas (Lock)**, dan klasifikasi status jadwal (`Feasible`, `Feasible with Warnings`, `Not Feasible`).
 
 Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi API/basis data langsung dan tanpa impor Excel, JADSTAR menyediakan **ekspor Excel berformat SIU** (mengisi kolom `Room`, `Day`, `Start`, `End` sesuai struktur **Teaching Load**) serta laporan **PDF** untuk jadwal yang sudah valid (`H(s) = 0`). Klaim efisiensi waktu difokuskan pada penyusunan **Teaching Load** interaktif, otomatisasi penjadwalan dengan GA, dan pembuatan file ekspor siap pakai.
@@ -53,13 +53,13 @@ Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi 
 11. Sebagai seorang **Pengelola Fakultas**, saya ingin menandai kelas non-reguler (seperti Skripsi, MBKM, Magang, dan Independent Study) dengan flag `perlu_dijadwalkan = Tidak`, sehingga beban mengajar dosennya tetap dihitung tetapi kelas tersebut tidak dimasukkan ke dalam kromosom GA.
 12. Sebagai seorang **Pengelola Fakultas**, saya ingin membentuk **Grup Tandem** secara eksplisit lintas 2–4 program studi (termasuk mata kuliah dengan kode atau nama berbeda), sehingga kelas gabungan selalu dijadwalkan pada ruangan dan **Slot Waktu** yang sama.
 13. Sebagai seorang **Pengelola Fakultas**, saya ingin menambahkan dosen *placeholder* sementara pada sebuah kelas dan menggantinya dengan dosen definitif tanpa menghapus data kelas, sehingga penyusunan **Teaching Load** tidak terhambat ketika nama dosen belum final.
-14. Sebagai seorang **Pengelola Fakultas**, saya ingin melihat perhitungan `Ttl. Load` dosen secara real-time beserta peringatan jika beban mengajar melebihi `max_load` kategorinya (H11), sehingga ketidaksesuaian beban terdeteksi sejak awal.
+14. Sebagai seorang **Pengelola Fakultas**, saya ingin melihat perhitungan **Total Load** dosen secara real-time beserta peringatan jika beban mengajar melebihi `max_load` kategorinya (H11), sehingga ketidaksesuaian beban terdeteksi sejak awal.
 15. Sebagai seorang **Pengelola Fakultas**, saya ingin mengajukan **Teaching Load** fakultas yang telah selesai disusun (`Draft` → `Diajukan`), sehingga **Operator Akademik** dapat memverifikasinya.
 16. Sebagai seorang **Operator Akademik**, saya ingin memeriksa kelengkapan **Teaching Load** yang diajukan dan mengubah statusnya menjadi `Terverifikasi`, sehingga hanya data yang siap yang masuk ke tahap penjadwalan.
 
 ### Konfigurasi Constraint & Validasi Pra-Jadwal
 
-17. Sebagai seorang **Operator Akademik**, saya ingin mengatur bobot soft constraint (S1–S5), ambang peringatan (`ambang_warning`, default `0,30`), bobot penalti hard constraint (`W_H`, default `10`), serta parameter GA (ukuran populasi, crossover, mutasi, batas generasi, seed), sehingga saya dapat menyesuaikan perilaku penjadwalan dengan kebutuhan semester.
+17. Sebagai seorang **Operator Akademik**, saya ingin mengatur bobot soft constraint (S1–S5), **Ambang Peringatan** (`ambang_warning`, default `0,30`), bobot penalti hard constraint (`W_H`, default `10`), serta parameter GA (ukuran populasi, crossover, mutasi, batas generasi, seed), sehingga saya dapat menyesuaikan perilaku penjadwalan dengan kebutuhan semester.
 18. Sebagai seorang **Operator Akademik**, saya ingin menjalankan **Validasi Pra-Jadwal** secara manual (maupun otomatis saat menekan tombol buat jadwal) untuk memeriksa kelengkapan atribut wajib, kecukupan kasar kapasitas ruangan, batas beban mengajar dosen (H11), dan total jam mengajar dosen terhadap **Slot Waktu** tersedia, sehingga ketidaklayakan data terdeteksi sebelum GA dijalankan.
 19. Sebagai seorang **Operator Akademik**, saya ingin sistem menahan eksekusi GA jika ditemukan *blocker* kritis pada **Validasi Pra-Jadwal**, namun tetap mengizinkan *override* khusus untuk pelanggaran H11 dengan pencatatan log, sehingga keputusan akademik tetap terkendali.
 
@@ -84,8 +84,8 @@ Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi 
 
 ### Arsitektur & Teknologi
 
-- **Arsitektur MVC berbasis PHP** dengan Front Controller, Router, Base Controller/Model menggunakan PDO *prepared statements*, serta perlindungan CSRF token, escaping XSS, `password_hash`, *session hardening*, dan RBAC untuk 3 peran (**Admin**, **Pengelola Fakultas**, **Operator Akademik**).
-- **Antarmuka pengguna** menggunakan HTML5, Tailwind CSS v4 (build CLI statis), dan Vanilla JavaScript (ES2025, Fetch API). Bootstrap 5 dan jQuery 3.0.0 tidak digunakan untuk menghindari konflik CSS dan kerentanan XSS.
+- **Arsitektur Modular Monolith berbasis custom PHP MVC tanpa framework eksternal (ADR-0004)** mengikuti standar [PHP_STANDART.md](./standarts/PHP_STANDART.md): PSR-4 (`App\` => `app/`), pemisahan modul di `app/Modules/`, lapisan inti di `app/Core/`, mesin optimasi murni di `app/GA/`, *constructor dependency injection*, isolasi superglobal pada `Request`/`Session`, SQL hanya di `Repository` dengan PDO *prepared statements*, serta perlindungan CSRF token, escaping XSS, `password_hash`, *session hardening*, dan RBAC untuk 3 peran (**Admin**, **Pengelola Fakultas**, **Operator Akademik**).
+- **Antarmuka pengguna (ADR-0005)** menggunakan HTML5, Tailwind CSS v4 (build CLI statis ke `public/assets/css/app.css`), dan Vanilla JavaScript (ES2025, Fetch API). Bootstrap 5 dan jQuery 3.0.0 tidak digunakan untuk menghindari konflik CSS dan kerentanan XSS (`CVE-2020-11022` dan `CVE-2020-11023`).
 - **Database MySQL** menyimpan data master (fakultas, prodi, semester, kurikulum, mata kuliah, dosen beserta `Ket. Dosen`, `max_load_override`, `catatan_load`, placeholder, **Preferensi Dosen**, ruangan, jenis ruangan, blokir ketersediaan ruangan, **Slot Waktu**), **Teaching Load** (`tandem_group_id`, `perlu_dijadwalkan`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, **Pola Sesi**), konfigurasi constraint & parameter GA, `ga_jobs`, serta jadwal hasil GA (`is_locked` dan status Draft/Publik).
 - **Tidak ada fitur impor Excel** (ADR-0001). Penyusunan **Teaching Load** dilakukan sepenuhnya melalui antarmuka web.
 
@@ -127,8 +127,8 @@ Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi 
 - **FR-007 (Data ruangan & blokir):** **Operator Akademik** dapat menyimpan ruangan dengan kapasitas numerik `> 0`, memilih jenis ruangan baku, serta memblokir ruangan pada **Slot Waktu** tertentu; blokir tersimpan dan terbaca oleh evaluator H7.
 - **FR-009 (Teaching Load dari kurikulum):** Saat **Pengelola Fakultas** memilih kurikulum pada form **Teaching Load**, kolom program studi terisi otomatis sesuai relasi kurikulum dan hanya menampilkan mata kuliah yang sesuai.
 - **FR-010 (Atribut baris Teaching Load):** Baris **Teaching Load** hanya tersimpan bila `estimasi_peserta` numerik (`≥ 0`), `kebutuhan_jenis_ruangan` valid, dan **Pola Sesi** sesuai tabel resmi (1–6 SKS).
-- **FR-013 (Dosen *placeholder*):** Kelas dapat disimpan dengan dosen *placeholder* sementara; saat diganti ke dosen definitif, seluruh atribut kelas (SKS, peserta, **Pola Sesi**, **Grup Tandem**) tetap utuh dan `Ttl. Load` terhitung ulang otomatis.
-- **FR-014 (`Ttl. Load` real-time & H11):** Setiap tambah/ubah/hapus kelas pada dosen langsung memperbarui nilai `Ttl. Load` di tampilan; jika melebihi **Batas Beban Mengajar** efektif, indikator peringatan H11 langsung tampil.
+- **FR-013 (Dosen Placeholder):** Kelas dapat disimpan dengan **Dosen Placeholder** sementara; saat diganti ke dosen definitif, seluruh atribut kelas (SKS, peserta, **Pola Sesi**, **Grup Tandem**) tetap utuh dan **Total Load** terhitung ulang otomatis.
+- **FR-014 (Total Load real-time & H11):** Setiap tambah/ubah/hapus kelas pada dosen langsung memperbarui nilai **Total Load** di tampilan; jika melebihi **Batas Beban Mengajar** efektif, indikator peringatan H11 langsung tampil.
 - **FR-015 (Pengajuan Teaching Load):** Tombol ajukan hanya berhasil jika minimal ada 1 baris kelas dan atribut wajib lengkap; setelah status berubah ke `Diajukan`, data terkunci dari pengubahan bebas oleh **Pengelola Fakultas** (kecuali dikembalikan).
 - **FR-016 (Verifikasi Teaching Load):** **Operator Akademik** dapat melihat daftar **Teaching Load** berstatus `Diajukan`, memeriksa kelengkapan, lalu mengubah status ke `Terverifikasi`; hanya data `Terverifikasi` yang diproses oleh **Validasi Pra-Jadwal** dan GA.
 - **FR-024 (Edit manual real-time):** Saat **Operator Akademik** memindahkan ruangan atau **Slot Waktu** kelas, sistem langsung menampilkan status konflik (H3–H10) sebelum perubahan disimpan, lalu memperbarui status jadwal (**Feasible** / **Feasible with Warnings** / **Not Feasible**).
@@ -177,7 +177,7 @@ Sebagai jembatan semi-otomatis ke Sistem Informasi Unklab (SIU) tanpa integrasi 
 
 - **Aturan akademik penting:** Mahasiswa dapat mengontrak mata kuliah lintas semester maupun lintas prodi selama prasyarat terpenuhi dan mata kuliah ada dalam kurikulum prodinya.
 - **Data referensi saat ini:** Struktur **Teaching Load** mengacu pada dataset FILKOM (225 baris, 33 dosen, prodi IF/SI/DKV) termasuk pemisahan kelas non-reguler (Skripsi, MBKM, Magang, Independent Study).
-- **Lingkungan pengembangan:** XAMPP (Apache 2.4.70, PHP 8.5.11, MySQL versi terbaru paling stabil), Composer (PhpSpreadsheet, Dompdf versi terbaru paling stabil), Tailwind CSS v4 CLI & Node.js (versi terbaru paling stabil), dan deployment ke VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB; dukungan PHP CLI worker diverifikasi saat setup VPS) dengan HTTPS.
+- **Lingkungan pengembangan:** XAMPP 8.2.37 (Apache 2.4.72, PHP 8.2.37, MySQL versi terbaru paling stabil), Composer (PhpSpreadsheet, Dompdf versi terbaru paling stabil), Tailwind CSS v4 CLI & Node.js (versi terbaru paling stabil), dan deployment ke VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB; dukungan PHP CLI worker diverifikasi saat setup VPS) dengan HTTPS.
 - **Klaim manfaat skripsi:** Karena input akhir ke SIU tetap semi-otomatis lewat ekspor Excel berformat SIU, dokumen skripsi tidak menjanjikan penghapusan penuh waktu input manual ke SIU.
 
 ---

@@ -14,7 +14,7 @@ JADSTAR adalah sistem web yang menyusun jadwal mata kuliah Universitas Klabat se
 | Dosen pembimbing | Semmy Willem Taju dan Stenly Richard Pungus |
 | Narasumber | Prof. Ronny Hansje Walean (Wakil Rektor I) dan Rooswita M. A. Loing (Sekretaris Kantor Wakil Rektor) |
 | Metode pengembangan | Prototype: Communication, Quick Planning, Modeling Quick Design, Construction of Prototype, Deployment Delivery and Feedback |
-| Teknologi | PHP dengan arsitektur MVC (termasuk PHP CLI worker), MySQL, Apache, Tailwind CSS v4 (CLI), Vanilla JavaScript (Fetch API); menggunakan versi terbaru yang paling stabil untuk semua tools; deploy di VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk) dengan HTTPS |
+| Teknologi | Modular Monolith berbasis **custom PHP MVC** tanpa framework eksternal (termasuk PHP CLI worker) ([ADR-0004](./adr/0004-modular-custom-php-mvc.md)), MySQL, Apache, Tailwind CSS v4 (CLI), Vanilla JavaScript (Fetch API) ([ADR-0005](./adr/0005-tailwind-vanilla-js-no-bootstrap-jquery.md)); menggunakan versi terbaru yang paling stabil untuk semua tools; deploy di VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk) dengan HTTPS |
 | Jadwal & tenggat | Tenggat 4 bulan dari 23 Desember 2026 (23 April 2027) |
 | Status | Tahap fondasi repo & desain (revisi 23 Desember 2026). Repo Git (`https://github.com/onlyeciy/jadstar.git`), XAMPP, Composer (PhpSpreadsheet, Dompdf), dan Tailwind v4 CLI sudah disiapkan; contoh Teaching Load FILKOM ([FILKOM_Teaching_Load.xlsx](./skripsi/FILKOM_Teaching_Load.xlsx)) sudah dianalisis. Keputusan pemilik proyek: menggunakan sheet `RUANGAN` lama sebagai seeder awal, angka sementara FILKOM untuk default `Batas Beban Mengajar`, dan dataset D3 sintetis untuk pengujian skala seluruh fakultas |
 
@@ -55,7 +55,7 @@ Proyek memiliki dua tujuan:
 
 1. Login berbasis peran untuk **Admin**, **Pengelola Fakultas**, dan **Operator Akademik**.
 2. Pengelolaan data master oleh **Operator Akademik** (fakultas, program studi, semester `0–9+`, kurikulum, dosen termasuk `Ket. Dosen`, **Batas Beban Mengajar** default per kategori serta override opsional per individu dosen beserta catatan jabatan/tugas, dosen *placeholder* sementara, **Preferensi Dosen** opsional, mata kuliah, ruangan & jenis ruangan, **Slot Waktu** resmi Unklab).
-3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), `Pola Sesi`, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, tetapkan dosen dengan hitung `Ttl. Load` otomatis real-time, lalu ajukan melalui siklus **Draft Teaching Load** → `Diajukan` → `Terverifikasi`).
+3. Penyusunan **Teaching Load secara interaktif langsung di web** oleh **Pengelola Fakultas** (pilih kurikulum → pilih mata kuliah → atur paralel, **Grup Tandem** (`tandem_group_id`), **Pola Sesi**, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, tetapkan dosen dengan hitung **Total Load** otomatis real-time, lalu ajukan melalui siklus **Draft Teaching Load** → **Diajukan** → **Terverifikasi**).
 4. Pengaturan hard constraint (H1–H11) dan soft constraint (S1–S5) dengan bobot yang dapat dikonfigurasi.
 5. **Validasi Pra-Jadwal (*Pre-flight Check*)** sebelum GA dijalankan.
 6. Pembuatan jadwal otomatis dengan GA melalui proses latar belakang (**PHP CLI worker + tabel `ga_jobs` + polling progres**) ([ADR-0002](./adr/0002-async-cli-worker-for-ga-execution.md)).
@@ -80,14 +80,14 @@ Sistem memiliki tiga peran pengguna, masing-masing dengan hak akses dan dashboar
 | Peran | Tanggung jawab di JADSTAR |
 | --- | --- |
 | **Admin** | Memelihara sistem dan mengelola akun pengguna |
-| **Pengelola Fakultas** | Menyusun dan mengajukan **Teaching Load** fakultasnya **secara interaktif di web** (pilih kurikulum, mata kuliah, paralel, **Grup Tandem**, **Pola Sesi**, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, dan tetapkan dosen dengan hitung `Ttl. Load` otomatis) |
+| **Pengelola Fakultas** | Menyusun dan mengajukan **Teaching Load** fakultasnya **secara interaktif di web** (pilih kurikulum, mata kuliah, paralel, **Grup Tandem**, **Pola Sesi**, `estimasi_peserta`, `kebutuhan_jenis_ruangan`, flag `perlu_dijadwalkan`, dan tetapkan dosen dengan hitung **Total Load** otomatis) |
 | **Operator Akademik** | Mengelola data master (termasuk **Slot Waktu**, **Batas Beban Mengajar** default per `Ket. Dosen` + override opsional per individu dosen, dan **Preferensi Dosen**), memverifikasi kelengkapan **Teaching Load**, mengatur constraint & bobot, menjalankan **Validasi Pra-Jadwal** dan GA, melakukan edit manual & **Lock**, serta mengevaluasi, mempublikasikan, dan mengekspor jadwal |
 
 Wakil Rektor I dan Komite Akademik tetap berperan dalam proses persetujuan **Teaching Load** di luar sistem tanpa akun login di JADSTAR.
 
 ## Solusi dan arsitektur
 
-JADSTAR berupa aplikasi web berarsitektur Model-View-Controller (MVC) dengan worker GA berbasis PHP CLI.
+JADSTAR berupa aplikasi web **Modular Monolith** berarsitektur **custom PHP MVC** tanpa framework eksternal ([ADR-0004](./adr/0004-modular-custom-php-mvc.md)) dengan worker GA berbasis PHP CLI ([ADR-0002](./adr/0002-async-cli-worker-for-ga-execution.md)). Rancangan arsitektur teknis rinci dicatat di [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 | Komponen | Teknologi | Peran |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ JADSTAR berupa aplikasi web berarsitektur Model-View-Controller (MVC) dengan wor
 | Web server | Apache (XAMPP lokal, VPS produksi) | Menerima request, routing, HTTPS dengan domain dan SSL |
 
 > [!IMPORTANT]
-> **Bootstrap 5** dan **jQuery 3.0.0** dihapus sepenuhnya dari rancangan untuk menghindari konflik framework CSS serta celah XSS terdokumentasi pada jQuery < 3.5.0 (CVE-2020-11022 dan CVE-2020-11023).
+> **Bootstrap 5** dan **jQuery 3.0.0** dihapus sepenuhnya dari rancangan untuk menghindari konflik framework CSS serta celah XSS terdokumentasi pada jQuery < 3.5.0 (CVE-2020-11022 dan CVE-2020-11023) ([ADR-0005](./adr/0005-tailwind-vanilla-js-no-bootstrap-jquery.md)).
 
 ### Aturan input Teaching Load interaktif di web (berbasis data FILKOM)
 
@@ -110,7 +110,7 @@ Berdasarkan analisis [FILKOM_Teaching_Load.xlsx](./FILKOM_Teaching_Load.xlsx) (2
 - **`Semester` fleksibel (`0–9+` atau kosong)**: menampung kelas dasar/matrikulasi (`0`, mis. `Mathematics`) dan mata kuliah pilihan/lanjut (`9`).
 - **Dropdown baku `Ket. Dosen` & **Batas Beban Mengajar** efektif**: pilihan terstandar **`Indeks`**, **`Tetap non-indeks`**, dan **`Staf`** (mencegah variasi penulisan seperti `Staf`/`Staff`), masing-masing memiliki nilai default `max_load` yang dikonfigurasi **Operator Akademik** (di data FILKOM: maks `Tetap non-indeks` 17, `Indeks` 16, `Staf` 6). Selain default kategori, **Operator Akademik** dapat mengisi override opsional per individu dosen (`max_load_override` + `catatan_load`, mis. Kaprodi, Dekan, atau tugas riset), sehingga batas efektif yang dipakai sistem adalah `COALESCE(max_load_override, max_load_default)`.
 - **Dukungan dosen *placeholder***: mengizinkan entri dosen sementara (mis. `New Teacher 1`) yang mudah diganti ke dosen definitif tanpa menghapus kelas.
-- **`Ttl. Load` otomatis real-time**: dihitung otomatis saat kelas ditambahkan ke dosen, beserta peringatan H11 jika melewati **Batas Beban Mengajar** efektif dosen.
+- **Total Load otomatis real-time**: dihitung otomatis saat kelas ditambahkan ke dosen, beserta peringatan H11 jika melewati **Batas Beban Mengajar** efektif dosen.
 - **Grup Tandem eksplisit (`tandem_group_id`)**: kelas gabungan lintas 2–4 prodi (termasuk beda kode/nama MK, mis. `Basic Computer Skill` + `Beginner Keyboarding`) dikelompokkan langsung lewat UI tanpa bergantung urutan baris.
 - **Pemisahan kelas non-reguler (`perlu_dijadwalkan`)**: mata kuliah yang tidak memakai ruang kelas reguler (di data FILKOM: `Skripsi = Yes` seperti `Research Project I/II` dengan Load `1,5`, serta 12 baris MBKM/Magang/Independent Study dengan `SKS = 8` atau `4`) otomatis bertanda `perlu_dijadwalkan = Tidak` sehingga tetap dihitung pada beban dosen tetapi **tidak** masuk kromosom GA.
 - **Pemetaan ruangan awal & pembaruan**: data ruangan pada sheet `RUANGAN` lama di `FILKOM_Teaching_Load.xlsx` digunakan sementara sebagai seeder awal selama pengembangan dan pengujian awal (P1–P5) dengan penamaan diselaraskan ke label `Charge Lab` (`No`, `General Comp.`, `Keyboarding`, `DKV Comp.`, `BYOD Computer Lab`). Pemetaan resmi terbaru dari Unklab tetap dicatat sebagai pembaruan data master non-blocking menjelang pengujian nyata/deployment.
@@ -268,13 +268,13 @@ Metrik **GA Performance Testing**:
 | Kategori | Perangkat | Versi |
 | --- | --- | --- |
 | Desain | Figma | 126.11.7 |
-| Backend | PHP | 8.5.11 |
+| Backend | PHP | 8.2.37 |
 | Frontend | HTML, CSS, JavaScript | HTML5, CSS3, ES2025 (Vanilla JS + Fetch API) |
 | Framework CSS | Tailwind CSS (Tailwind CLI) | v4 (versi terbaru yang paling stabil; Node.js versi terbaru yang paling stabil) |
 | Library backend | PhpSpreadsheet, Dompdf | Versi terbaru yang paling stabil |
 | Database | MySQL | Versi terbaru yang paling stabil |
-| Web server | Apache HTTP Server | 2.4.70 |
-| Server lokal | XAMPP | 8.5.12 |
+| Web server | Apache HTTP Server | 2.4.72 |
+| Server lokal | XAMPP | 8.2.37 |
 | Server produksi | VPS IDCloudHost (Ubuntu 24.04 LTS, 2 vCPU, 2 GB RAM, 20 GB Disk; rencana swap 1–2 GB) | Dukungan PHP CLI worker diverifikasi saat setup VPS |
 
 Perangkat keras pengembangan: Acer Aspire A315-23, AMD Ryzen 3 3250U (2,60 GHz), RAM 8 GB, AMD Radeon Vega 3.

@@ -1,7 +1,7 @@
 # Coding Standard (PHP, custom MVC, no framework)
 
 ## Stack
-- PHP 8.6. Set `"php": "~8.6.0"` in composer.json.
+- PHP 8.2.37. Set `"php": "~8.2.0"` in composer.json.
 - Composer with PSR-4 (`App\` => `app/`). Database access through PDO.
 - Do not use any framework.
 
