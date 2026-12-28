@@ -1,6 +1,6 @@
 # Desain Database: JADSTAR
 
-Status: draft
+Status: approved
 Target: MySQL 8.0 / MariaDB 10.11 (InnoDB, utf8mb4, utf8mb4_unicode_ci) · Akses: PDO (native prepares)
 
 > Dokumen ini merupakan sumber rancangan skema logis dan fisik sebelum pembuatan migrasi SQL (`database/migrations/`) dan seeder PDO (`database/seeders/`). Seluruh nama tabel dan kolom menggunakan `snake_case` sesuai [PHP_STANDART.md](../standarts/PHP_STANDART.md), dan istilah domain mengikuti [GLOSSARY.md](../GLOSSARY.md).
@@ -622,3 +622,4 @@ Urutan file migrasi SQL pada `database/migrations/` (tabel induk selalu dibuat s
 ## 8. Riwayat Perubahan
 
 - **2026-12-28 (draft):** Penyusunan awal desain database lengkap berdasarkan `docs/ARCHITECTURE.md`, `docs/SPEC.md`, `docs/GLOSSARY.md`, `docs/standarts/PHP_STANDART.md`, `docs/project_brief.md`, dan `.env.example`.
+- **2026-12-28 (approved):** Desain database disetujui oleh pengguna sebagai *baseline* implementasi skema.
