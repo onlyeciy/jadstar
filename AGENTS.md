@@ -3,6 +3,7 @@
 ## Bahasa & konvensi umum
 - Tulis seluruh dokumentasi baru maupun pembaruan dokumentasi dalam **Bahasa Indonesia**, kecuali nama identifier kode, istilah teknis/kanonis dari `docs/GLOSSARY.md`, dan kutipan asli dokumen sumber (termasuk `docs/standarts/PHP_STANDART.md`).
 - Jaga setiap fakta pada satu sumber kebenaran (*single source of truth*); hindari menyalin isi dokumen panjang antar file.
+- Setiap fungsi, method, atau closure baru maupun yang diubah wajib memiliki komentar singkat (PHPDoc/komentar baris) dalam **Bahasa Indonesia** yang menjelaskan tujuan/alasannya (*why, not what*, selaras dengan `docs/standarts/PHP_STANDART.md`) agar kode mudah dipahami dan direview.
 
 ## Context pointers
 - **Standar kode & keamanan PHP** (setiap tugas PHP, SQL, routing, view, atau `.env`): baca `docs/standarts/PHP_STANDART.md`.

@@ -11,6 +11,8 @@ return function (PDO $pdo): void {
         throw new RuntimeException('Seeder dev tidak boleh dijalankan di environment produksi.');
     }
 
+    // Ambil satu nilai ID referensi dan gagal lebih awal jika prasyarat seed belum tersedia,
+    // sehingga data teaching_loads uji tidak masuk dengan foreign key yang rusak.
     $lookup = static function (PDO $pdo, string $sql, array $params, string $label): int {
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);

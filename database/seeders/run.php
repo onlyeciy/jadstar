@@ -59,6 +59,8 @@ $pdo = new PDO($dsn, $username, $password, [
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 ]);
 
+// Muat dan jalankan semua file seeder dalam satu folder secara berurutan (deterministik)
+// agar dependensi antar tabel terpenuhi; hentikan lebih awal jika file tidak mengembalikan callable.
 $runDir = static function (PDO $pdo, string $dir, string $label): void {
     $files = glob($dir . DIRECTORY_SEPARATOR . '*.php');
     if ($files === false) {

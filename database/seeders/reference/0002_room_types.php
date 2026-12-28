@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+/**
+ * Seeder referensi jenis ruangan kuliah dan laboratorium (idempoten).
+ * Menjaga kode room_types konsisten karena menjadi rujukan pemetaan ruangan dan kebutuhan kelas.
+ */
 return function (PDO $pdo): void {
     $find = $pdo->prepare('SELECT id FROM room_types WHERE code = :code');
     $insert = $pdo->prepare(

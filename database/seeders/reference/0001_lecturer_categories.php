@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+/**
+ * Seeder referensi kategori dosen dan batas beban mengajar default (idempoten).
+ * Nilai default bersifat sementara berdasarkan pola data FILKOM dan dapat diperbarui lewat UI/config.
+ */
 return function (PDO $pdo): void {
     $find = $pdo->prepare('SELECT id FROM lecturer_categories WHERE code = :code');
     $insert = $pdo->prepare(

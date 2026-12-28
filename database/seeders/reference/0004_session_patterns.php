@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+/**
+ * Seeder referensi pola sesi pertemuan mingguan berdasarkan SKS (idempoten).
+ * Dipakai untuk menentukan jumlah pertemuan dan durasi tiap sesi saat penjadwalan GA.
+ */
 return function (PDO $pdo): void {
     $find = $pdo->prepare('SELECT id FROM session_patterns WHERE code = :code');
     $insert = $pdo->prepare(

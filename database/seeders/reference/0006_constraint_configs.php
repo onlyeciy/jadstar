@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+/**
+ * Seeder referensi konfigurasi bobot kendala dan parameter default GA (idempoten).
+ * Nilai populasi, generasi, crossover, mutasi, dan ambang peringatan dibaca dari environment (.env) dengan fallback default.
+ */
 return function (PDO $pdo): void {
     $name = 'Default Unklab';
     $populationSize = max(2, (int) (getenv('GA_DEFAULT_POPULATION') ?: 30));
