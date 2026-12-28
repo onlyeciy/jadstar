@@ -43,6 +43,7 @@ Rincian lengkap struktur direktori tersedia di [docs/ARCHITECTURE.md](docs/ARCHI
 - [docs/project_brief.md](docs/project_brief.md) — ringkasan proyek, ruang lingkup, jadwal, dan batasan
 - [docs/SPEC.md](docs/SPEC.md) — spesifikasi fungsional, kriteria penerimaan, dan target NFR/GA
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — desain arsitektur, batas modul, struktur direktori, dan rancangan data
+- [docs/database/design.md](docs/database/design.md) — desain skema database fisik (MySQL 8.0 / MariaDB 10.11), relasi, query utama, seed, dan urutan migrasi
 - [docs/GLOSSARY.md](docs/GLOSSARY.md) — istilah domain kanonis, peran, status, dan daftar `_Avoid_`
 - [docs/prd-srs.md](docs/prd-srs.md) — dokumen PRD & SRS terlacak ke `docs/fakta.json`
 - [docs/standarts/PHP_STANDART.md](docs/standarts/PHP_STANDART.md) — standar kode, arsitektur MVC, keamanan, dan kualitas PHP
