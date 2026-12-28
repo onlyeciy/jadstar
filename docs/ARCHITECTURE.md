@@ -1,6 +1,6 @@
 # Desain Arsitektur Sistem JADSTAR
 
-> **Status:** Draft untuk Peninjauan (selaras dengan [SPEC.md](./SPEC.md), [prd-srs.md](./prd-srs.md), [project_brief.md](./project_brief.md), [PHP_STANDART.md](./standarts/PHP_STANDART.md), [GLOSSARY.md](./GLOSSARY.md), dan [ADR-0001 s.d. ADR-0005](./adr/)).
+> **Status:** Draft untuk Peninjauan (selaras dengan [SPEC.md](./SPEC.md), [prd-srs.md](./prd-srs.md), [project_brief.md](./project_brief.md), [PHP_STANDART.md](./standarts/PHP_STANDART.md), [GLOSSARY.md](./GLOSSARY.md), dan [ADR-0001 s.d. ADR-0006](./adr/)).
 >
 > **Pola Arsitektur:** **Modular Monolith** berbasis **custom PHP MVC** (tanpa framework eksternal) dengan **PHP CLI Worker asinkron** untuk eksekusi Genetic Algorithm (GA).
 
@@ -364,6 +364,7 @@ erDiagram
 | [ADR-0003](./adr/0003-preflight-check-and-draft-not-feasible.md) | **Validasi Pra-Jadwal** + simpan **Not Feasible** sebagai **Draft Jadwal** dengan blokir publikasi | Menyelamatkan hasil komputasi *best-so-far* sambil menjaga integritas jadwal terpublikasi (`H(s) = 0`) |
 | [ADR-0004](./adr/0004-modular-custom-php-mvc.md) | **Modular Monolith** dengan **custom PHP MVC** tanpa framework eksternal | Ringan, transparan, dan patuh `PHP_STANDART.md`, namun komponen inti dibangun & diuji sendiri |
 | [ADR-0005](./adr/0005-tailwind-vanilla-js-no-bootstrap-jquery.md) | **Tailwind CSS v4 CLI** + **Vanilla JS ES2025** (hapus Bootstrap 5 & jQuery 3.0.0) | Menghindari konflik CSS & CVE XSS jQuery lawas, namun komponen UI reusable dibuat sebagai partial PHP + JS kecil |
+| [ADR-0006](./adr/0006-offsite-encrypted-backup-strategy.md) | Backup database terpisah terenkripsi **`age`** ke **Google Drive via `rclone`** + salinan lokal berkala | Otomatis, terpisah dari VPS IDCloudHost & terenkripsi asimetris, namun belum memiliki *object lock* penuh seperti S3/R2/B2 |
 
 ### 7.2 Rekomendasi Teknologi & Rasional
 
@@ -375,6 +376,7 @@ erDiagram
 | **Frontend** | HTML5 + Tailwind CSS v4 CLI + Vanilla JS ES2025 | Bootstrap 5 + jQuery 3.0.0, React/Vue | Zero CVE jQuery, bundle kecil, cocok untuk aplikasi server-rendered |
 | **Ekspor** | PhpSpreadsheet (XLSX) & Dompdf (PDF) | CSV mentah, headless Chromium | XLSX mempertahankan struktur kolom **Teaching Load** / SIU; Dompdf ringan dibanding Chromium di RAM 2 GB |
 | **Web Server** | Apache 2.4 (`mod_rewrite`, HTTPS/SSL) | Nginx + PHP-FPM | Konsisten antara XAMPP lokal dan VPS produksi; `.htaccess` mengunci akses hanya ke `public/` |
+| **Backup Off-Site** | `mysqldump` + `gzip` + `age` + `rclone` (Google Drive) | Backup lokal di VPS saja, `gpg`, Cloudflare R2/B2 | Sesuai [ADR-0006](./adr/0006-offsite-encrypted-backup-strategy.md): terpisah dari VPS, enkripsi asimetris tanpa *keyring* rumit, praktis untuk skala skripsi |
 
 ---
 
@@ -390,6 +392,7 @@ Seluruh kontrol keamanan mengikuti [PHP_STANDART.md](./standarts/PHP_STANDART.md
 6. **Otorisasi Per Record:** Selain `RoleMiddleware`, setiap controller/service memeriksa kepemilikan data — contohnya **Pengelola Fakultas** hanya dapat membaca/mengubah **Teaching Load** milik `faculty_id`-nya sendiri dan tidak dapat mengedit data yang sudah berstatus **Diajukan** atau **Terverifikasi**.
 7. **Keamanan Ekspor & File:** File hasil **Ekspor Excel Berformat SIU** dan PDF disimpan sementara di `storage/exports/` dengan nama acak yang di-generate server, lalu dikirim melalui controller terotorisasi (`Content-Disposition: attachment` + `X-Content-Type-Options: nosniff`).
 8. **Secrets & Error Handling:** Seluruh kredensial berasal dari `.env` (tidak di-commit). Di produksi, `display_errors = Off`; `GlobalExceptionHandler` mencatat detail exception ke `storage/logs/` dan mengembalikan pesan aman ke pengguna.
+9. **Backup Terpisah & Enkripsi (OWASP):** Mengikuti [ADR-0006](./adr/0006-offsite-encrypted-backup-strategy.md), dump database dikompres dan dienkripsi secara asimetris dengan **`age`** (VPS hanya menyimpan *public key*, *private key* disimpan di luar VPS), diunggah ke akun **Google Drive khusus backup** via `rclone`, staging di `/var/backups/jadstar/` (`chmod 700`) dihapus setelah verifikasi ukuran, dan disalin berkala ke lokal.
 
 ---
 
@@ -403,7 +406,7 @@ Seluruh kontrol keamanan mengikuti [PHP_STANDART.md](./standarts/PHP_STANDART.md
 | **Data tidak layak / H11 dilanggar** | GA tidak mungkin menemukan solusi valid | **Validasi Pra-Jadwal** menahan *blocker* kritis sebelum membuat `ga_jobs`; **Override Beban Mengajar** hanya untuk H11 dan wajib mencatat alasan + user + waktu di `preflight_overrides` |
 | **Ekspor Excel/PDF kehabisan memori pada D3** | Gagal mengunduh laporan | Gunakan batas `memory_limit` CLI/export terukur, bersihkan file ekspor lama secara berkala di `storage/exports/`, dan blokir ekspor resmi bila `H(s) > 0` |
 | **Beda perilaku spawn proses Windows vs Linux** | Worker gagal jalan saat pindah dari XAMPP ke VPS | Abstraksikan pemanggilan proses di `JobLauncher` (Windows: `start /B` via `proc_open`/`popen` tanpa blokir; Linux: `nohup ... > log 2>&1 &`), pakai `PHP_CLI_BINARY` dari `.env` dengan `escapeshellarg()`, dan uji di kedua OS |
-| **Kehilangan data di VPS tunggal** | Kehilangan master / **Teaching Load** / jadwal | Backup harian otomatis via cron `mysqldump` + salinan sebelum rilis besar; retensi terrotasi |
+| **Kehilangan data di VPS tunggal** | Kehilangan master / **Teaching Load** / jadwal | Strategi backup terpisah terenkripsi ([ADR-0006](./adr/0006-offsite-encrypted-backup-strategy.md)): `scripts/backup_db.sh` via cron harian (`mysqldump` → `gzip` → enkripsi **`age`** public key → unggah **Google Drive via `rclone`** → verifikasi ukuran & hapus staging VPS), retensi 30 hari, salinan lokal mingguan/pra-milestone, serta uji *restore drill* berkala dengan `scripts/restore_db.sh` |
 
 ---
 
@@ -443,4 +446,4 @@ Pemeriksaan lintas dokumen repositori menemukan beberapa ketidakselarasan yang *
 | **P4 — Constraint, Preflight & GA Core** | `app/Modules/ConstraintConfig`, `app/Modules/Preflight`, `app/GA/*`, `tests/Cli/ga_smoke.php` |
 | **P5 — Worker, UI Jadwal, Lock & Ekspor** | `worker/ga_worker.php`, `app/Modules/Scheduling` (`JobLauncher`, polling, manual edit, **Lock**, publikasi), `app/Modules/Export` |
 | **P6 — Testing, UAT & Benchmark 90-Run** | `tests/Unit/*`, `tests/Integration/*`, `tests/Cli/benchmark_90_run.php`, audit keamanan, Black Box & UAT |
-| **P7 — Deploy VPS & Hardening** | Provisioning Apache/HTTPS/PHP CLI/swap, `.env` produksi (`display_errors=Off`), cron `mysqldump`, rotasi log |
+| **P7 — Deploy VPS & Hardening** | Provisioning Apache/HTTPS/PHP CLI/swap, `.env` produksi (`display_errors=Off`), cron `scripts/backup_db.sh` (`age` + `rclone` Google Drive) & uji restore, rotasi log |
