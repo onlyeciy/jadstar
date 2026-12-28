@@ -21,6 +21,7 @@ Setiap kali sebuah dokumen diubah, perbarui dokumen lain yang terhubung mengikut
    - `.env.example`: nilai default konfigurasi runtime dan GA.
    - `docs/ARCHITECTURE.md`: arsitektur teknis, diagram, batas modul, dan rancangan data.
    - `docs/fakta.json` + `docs/prd-srs.md`: keluaran turunan berbasis sumber (ubah melalui dokumen sumber, bukan langsung mengarang di sini).
+   - `README.md`: ringkasan proyek tingkat atas, daftar dokumen utama, teknologi/lingkungan, struktur direktori tingkat atas, dan panduan setup ringkas (keluaran turunan; jangan menyalin isi dokumen panjang).
 
 2. **Propagaikan ke dokumen terhubung** sesuai matriks:
    - `docs/GLOSSARY.md` → `docs/project_brief.md`, `docs/SPEC.md`, `docs/ARCHITECTURE.md`, `docs/fakta.json` → `docs/prd-srs.md`, dan dokumen lokal `docs/skripsi/`.
@@ -30,6 +31,7 @@ Setiap kali sebuah dokumen diubah, perbarui dokumen lain yang terhubung mengikut
    - `docs/standarts/PHP_STANDART.md` → `docs/ARCHITECTURE.md`, `docs/adr/*.md` terkait.
    - `.env.example` ↔ `docs/ARCHITECTURE.md`, `docs/SPEC.md`.
    - `docs/ARCHITECTURE.md` → periksa balik ke `docs/SPEC.md`, `docs/adr/*.md`, dan `docs/standarts/PHP_STANDART.md`. Jika muncul keputusan baru atau kontradiksi terhadap dokumen sumber, laporkan kepada pengguna dan usulkan ADR atau pembaruan sumber sebelum mengubah kebutuhan.
+   - **Setiap perubahan dokumen, struktur direktori, stack, atau langkah setup** → selalu perbarui `README.md` agar ringkasan proyek, tautan dokumen, teknologi, struktur direktori, dan status pengembangan tetap akurat.
    - **Dokumen lokal `docs/skripsi/`** (`jadstar_workflow.md`, `review_skripsi.md`): perbarui secara lokal bila terdampak, tetap abaikan dari Git (`git add` / commit / push) karena tercatat di `.gitignore`.
 
 3. **Jaga keterlacakan `docs/prd-srs.md`:**
@@ -41,6 +43,7 @@ Setiap kali sebuah dokumen diubah, perbarui dokumen lain yang terhubung mengikut
 
 4. **Kriteria selesai sinkronisasi:**
    - Seluruh dokumen hilir pada baris matriks yang terpicu sudah diperiksa dan diperbarui atau dikonfirmasi tidak terdampak.
+   - `README.md` sudah diperbarui atau dikonfirmasi tetap akurat terhadap perubahan terbaru.
    - Tidak ada istilah `_Avoid_` dari `docs/GLOSSARY.md` yang baru ditambahkan pada narasi yang disentuh (ganti dengan istilah kanonis bila sedang menyunting bagian terkait).
    - Validasi `validasi.py` lulus tanpa error, atau kegagalan/ketidakselarasan yang tersisa (mis. beda versi PHP atau default `.env.example`) dilaporkan eksplisit.
 
